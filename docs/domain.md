@@ -5,6 +5,7 @@ Son inmutables y no dependen de Android ni del formato de los JSON. Cada una viv
 | Módulo | Entidades |
 | --- | --- |
 | `:core:domain` | `User`, `UserId`, `Session` |
+| `:feature:auth` | `LoginAttempts` |
 | `:feature:transactions` | `Transaction`, `TransactionId`, `Money` |
 
 ```mermaid
@@ -24,6 +25,10 @@ classDiagram
         Money amount
         TransactionType type
         Instant date
+    }
+    class LoginAttempts {
+        Int failures
+        Instant? lockedUntil
     }
     Session --> User : pertenece a
     Transaction ..> User : ownerId
@@ -65,6 +70,15 @@ Un movimiento en la cuenta de un usuario.
 | `date` | `Instant` | Fecha y hora, sin zona horaria. La pantalla la convierte a la hora local |
 
 Crear una transacción con monto cero o negativo lanza una excepción. Su `toString()` oculta el contenido.
+
+## LoginAttempts
+
+Los intentos fallidos seguidos de un nombre de usuario, exista o no.
+
+| Campo | Tipo | Descripción |
+| --- | --- | --- |
+| `failures` | `Int` | Cuántos intentos seguidos han fallado |
+| `lockedUntil` | `Instant?` | Hasta cuándo está bloqueado. Es `null` si puede entrar |
 
 ## Tipos de un solo valor
 

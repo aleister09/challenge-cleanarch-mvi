@@ -64,6 +64,19 @@ Dentro de un feature, Gradle no separa los paquetes. Estas dos reglas se cuidan 
 
 El dominio define las interfaces de los repositorios y la capa de datos las implementa. Hilt une ambas partes desde `:app`.
 
+## Contratos y errores
+
+Las entidades y sus campos están en [domain.md](domain.md).
+
+| Contrato | Módulo | Qué ofrece |
+| --- | --- | --- |
+| `SessionRepository` | `:core:domain` | Observar la sesión abierta, extenderla y cerrarla |
+| `AuthRepository` | `:feature:auth` | Entrar con usuario y contraseña |
+| `LoginAttemptsRepository` | `:feature:auth` | Recordar los intentos fallidos, aunque la app se reinicie |
+| `TransactionsRepository` | `:feature:transactions` | Las transacciones de la sesión abierta |
+
+Una operación que puede fallar devuelve `Outcome<T, E>`: `Success` con el dato o `Failure` con un error tipado. `LoginError` y `TransactionsError` son interfaces selladas, así que el compilador obliga a la pantalla a tratar cada caso. Las excepciones quedan para errores de programación.
+
 ## Montos y moneda
 
 El monto viaja como entero en centavos y se convierte en texto solo al dibujarlo:
