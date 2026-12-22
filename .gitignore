@@ -26,3 +26,7 @@ keystore.properties
 # Claude Code personal settings
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Output of the r8-analyzer skill
+/tmp/
+__pycache__/

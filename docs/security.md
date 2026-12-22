@@ -1,0 +1,50 @@
+# Seguridad
+
+La app no se conecta a un servidor, pero se diseña como si existiera. Este documento define las reglas que debe cumplir el código.
+
+## Aislamiento entre usuarios
+
+**Una transacción del usuario A nunca debe llegar al usuario B.** Cinco reglas lo protegen:
+
+1. **La identidad sale de la sesión.** Ninguna pantalla ni use case recibe un id de usuario para pedir transacciones.
+2. **El servidor simulado autoriza.** Recibe el token, resuelve a quién pertenece y entrega solo sus registros.
+3. **El repositorio verifica.** Si un registro trae otro dueño, descarta toda la respuesta y devuelve un error.
+4. **Salir limpia todo.** Se borran la sesión, los datos en memoria y el historial de navegación.
+5. **Las cargas tardías se cancelan.** Si A sale mientras carga su lista, el resultado no aparece en la sesión de B.
+
+Cada regla necesita al menos una prueba automática.
+
+## Servidor simulado
+
+`:core:data` define `BankApi`, con login, cierre de sesión y consulta de transacciones. `FakeBankApi` la implementa con los JSON locales: valida credenciales, emite un token con caducidad y rechaza los tokens inválidos.
+
+Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantallas no cambian.
+
+## Riesgos y medidas
+
+| Riesgo | Medida |
+| --- | --- |
+| Contraseñas expuestas | PBKDF2-HMAC-SHA256 con sal única y 600,000 iteraciones, y comparación en tiempo constante |
+| Adivinar contraseñas | Bloqueo temporal tras 5 intentos fallidos, que se conserva al reiniciar la app |
+| Descubrir qué usuarios existen | Mismo mensaje y mismo trabajo de cómputo, exista o no el usuario |
+| Robo de la sesión guardada | Sesión cifrada con AES-GCM y llave en Android Keystore |
+| Teléfono desatendido | La sesión caduca tras 5 minutos de inactividad |
+| Capturas de pantalla | `FLAG_SECURE` en Login y Transacciones |
+| Copias de seguridad | Respaldo desactivado para los datos de la app |
+| Fuga por logs o red | Sin datos sensibles en logs y sin permiso de Internet |
+| Ingeniería inversa | R8 en la versión release |
+
+El número de iteraciones sigue la [guía de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
+La contraseña vive solo en el campo de texto. `ChallengePasswordField` recibe un `TextFieldState` creado con `remember`, porque `rememberTextFieldState` la escribiría en el estado que guarda Android.
+
+## Límites
+
+Los hashes y los JSON viajan en el APK, así que alguien con herramientas puede extraerlos. El servidor simulado demuestra el diseño, pero no sustituye la protección de un servidor real.
+
+En producción se agregaría:
+
+- Autenticación y autorización en el servidor, con tokens de corta vida, renovación y revocación.
+- TLS con certificate pinning.
+- Biometría para desbloquear la llave de la sesión.
+- Play Integrity para detectar apps o dispositivos alterados.

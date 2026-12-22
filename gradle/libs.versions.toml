@@ -1,0 +1,64 @@
+[versions]
+# SDK
+# Compose 1.13 requires compiling against API 37.1.
+compileSdk = "37"
+compileSdkMinor = "1"
+minSdk = "26"
+targetSdk = "37"
+
+# Build
+agp = "9.5.3"
+# AGP 9 ships built-in Kotlin. The Compose plugin declared with this version sets the Kotlin version for the whole build.
+# Hilt 2.61 reads Kotlin metadata up to 2.4, so 2.5 has to wait for a newer Hilt.
+kotlin = "2.4.21"
+
+# Dependency injection
+hilt = "2.61"
+ksp = "2.3.16"
+
+# Code quality
+ktlint = "1.8.0"
+ktlintGradle = "15.0.1"
+
+# AndroidX
+activity = "1.13.1"
+composeBom = "2026.12.00"
+
+# Testing
+junit = "4.13.2"
+truth = "1.4.5"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+junit = { module = "junit:junit", version.ref = "junit" }
+truth = { module = "com.google.truth:truth", version.ref = "truth" }
+
+# Used by build-logic
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle:ktlint-gradle", version.ref = "ktlintGradle" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
+
+# Convention plugins from build-logic
+challenge-android-application = { id = "challenge.android.application" }
+challenge-android-compose = { id = "challenge.android.compose" }
+challenge-android-feature = { id = "challenge.android.feature" }
+challenge-android-library = { id = "challenge.android.library" }
+challenge-hilt = { id = "challenge.hilt" }
+challenge-jvm-library = { id = "challenge.jvm.library" }
+challenge-ktlint = { id = "challenge.ktlint" }
