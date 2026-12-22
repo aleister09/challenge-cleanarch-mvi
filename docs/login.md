@@ -68,4 +68,4 @@ flowchart TD
 
 `BankAuthRepositoryTest` y `FileLoginAttemptsRepositoryTest` revisan los repositorios. `LoginUseCaseTest` cubre cada regla con fakes. `LoginReducerTest` y `LoginViewModelTest` cubren los estados, el efecto y el doble envío, y `LockoutTimeTest` el redondeo de la hora. Los de auth están junto a la prueba, y los compartidos en `:core:testing`. `MutableClock` adelanta el tiempo, así que probar los 5 minutos no requiere esperar.
 
-`LoginScreenTest` dibuja la pantalla en un emulador o teléfono. Comprueba qué se ve en cada estado, que la contraseña empieza oculta y que se borra cuando Android restaura la pantalla.
+`LoginScreenTest` dibuja la pantalla en un emulador o teléfono. Comprueba qué se ve en cada estado, que la contraseña empieza oculta y que se borra cuando Android restaura la pantalla. `MultiUserTest`, en `:app`, falla 5 veces con Ana y comprueba que Luis sí puede entrar.

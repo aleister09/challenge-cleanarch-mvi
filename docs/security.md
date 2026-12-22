@@ -23,6 +23,8 @@ La app no se conecta a un servidor, pero se diseña como si existiera. Este docu
 
 La parte de la regla 4 sobre el historial la prueba `NavigationViewModelTest`, en `:app`: al salir o caducar la sesión, Login es la única pantalla que queda. Los datos en memoria se borran porque cada ViewModel termina con su pantalla.
 
+`MultiUserTest`, también en `:app`, repite el recorrido en un emulador o teléfono, desde la pantalla y con el cifrado real. Ana entra, sale y entra Luis en la misma app. Después se revisan las 500 filas de la lista: todas son de Luis y ninguna es de Ana.
+
 ## Servidor simulado
 
 `:core:data` define `BankApi`, con login, cierre de sesión y consulta de transacciones. `FakeBankApi` la implementa con los [JSON locales](demo-data.md).

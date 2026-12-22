@@ -11,6 +11,7 @@ android {
         applicationId = "com.aleister09.challenge"
         versionCode = 1
         versionName = "1.0.0"
+        testInstrumentationRunner = "com.aleister09.challenge.HiltTestRunner"
     }
 }
 
@@ -42,7 +43,9 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.hilt.android.testing)
     androidTestImplementation(libs.truth)
+    kspAndroidTest(libs.hilt.compiler)
 }
 
 // LayersTest reads the code of the features, so a change in it must run the test again.
