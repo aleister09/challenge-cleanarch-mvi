@@ -112,6 +112,11 @@ flowchart LR
 - **Reducer:** función pura que recibe el estado actual y un resultado, y devuelve el estado nuevo.
 - **Effect:** algo que ocurre una sola vez, como navegar.
 
+Todos los ViewModels heredan de `MviViewModel`, en `:core:mvi`:
+
+- **El estado cambia solo con `updateState`,** que aplica el reducer. Dos cambios al mismo tiempo no se pisan.
+- **Un efecto se entrega una sola vez.** Si la pantalla no está escuchando, por ejemplo mientras gira el teléfono, el efecto la espera.
+
 El texto de los campos es la excepción. Compose lo guarda en `TextFieldState` y viaja al ViewModel solo al enviar. Así la contraseña nunca forma parte del `State`.
 
 ## Dónde va cada cosa
