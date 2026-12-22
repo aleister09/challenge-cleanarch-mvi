@@ -58,6 +58,7 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 
 - Write code, test names, commits and this file in English. Write `docs/`, the README files and the UI text in Spanish.
 - Commits follow Conventional Commits, for example `feat(auth): add login screen`. Each commit compiles and includes its tests.
+- Pull requests are in Spanish and follow `.github/pull_request_template.md`. Check an item only after you verify it, and merge without squash.
 - Tests use fakes from `:core:testing`, not mocks.
 - Do not mention real companies or brands in code, documents, test data, commits or pull requests.
 - Kotlin stays on 2.4 until Hilt can read 2.5 metadata.
