@@ -62,7 +62,7 @@ Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantalla
 | Descubrir qué usuarios existen | Mismo mensaje y mismo trabajo de cómputo, exista o no el usuario |
 | Robo de la sesión guardada | [Sesión cifrada](session.md#cómo-se-guarda) con AES-256-GCM y llave en Android Keystore |
 | Teléfono desatendido | La sesión [caduca tras 5 minutos de inactividad](session.md#reglas) |
-| Capturas de pantalla | `FLAG_SECURE` en Login y Transacciones |
+| Capturas de pantalla | `FLAG_SECURE` en toda la app. También bloquea grabaciones y oculta el contenido en las apps recientes |
 | Copias de seguridad | Respaldo desactivado para los datos de la app |
 | Fuga por logs o red | Sin datos sensibles en logs y sin permiso de Internet |
 | Ingeniería inversa | R8 en la versión release |
@@ -92,6 +92,10 @@ Los hashes y los JSON viajan en el APK, así que alguien con herramientas puede 
 El bloqueo se guarda en el teléfono, así que borrar los datos de la app lo quita. En producción lo guarda el servidor.
 
 El bloqueo y la caducidad usan la hora del teléfono. Adelantar el reloj termina antes el bloqueo, y atrasarlo alarga la sesión. En producción, el servidor controla ambos con su propia hora.
+
+`FLAG_SECURE` no evita que alguien fotografíe la pantalla con otro teléfono.
+
+Si la sesión caduca mientras el teléfono duerme, la lista puede verse un instante al volver, hasta que la app revisa la hora y abre Login.
 
 En producción se agregaría:
 
