@@ -1,39 +1,68 @@
 # Arquitectura
 
-La app usa Clean Architecture con módulos de Gradle. El dominio no conoce a nadie, y las pantallas no conocen la capa de datos.
+La app se divide por feature. Cada feature es un módulo de Gradle con sus propias capas de Clean Architecture, y lo que comparten vive en `:core`.
+
+## Módulos
+
+| Módulo | Qué contiene |
+| --- | --- |
+| `:app` | `MainActivity`, navegación y grafo de Hilt |
+| `:feature:auth` | Splash, Login y bloqueo por intentos fallidos |
+| `:feature:transactions` | Lista de transacciones y montos |
+| `:core:domain` | Usuario, sesión y `Outcome` |
+| `:core:data` | Sesión cifrada y servidor simulado |
+| `:core:designsystem` | Tema y componentes de Material 3 |
+| `:core:mvi` | Clase base de los ViewModels |
+| `:core:testing` | Fakes compartidos, solo para pruebas |
+
+La sesión está en `:core` porque no es solo de `auth`: la lista de transacciones la necesita para saber quién entró y para salir, y la navegación la observa para volver a Login.
+
+## Capas de un feature
+
+Las capas son paquetes dentro del módulo:
+
+```
+:feature:auth
+└── com.aleister09.challenge.feature.auth
+    ├── domain         modelos, contratos, errores y use cases
+    ├── data           repositorios que implementan los contratos
+    └── presentation   pantallas y ViewModels
+```
+
+| Capa | Responsabilidad | Puede usar |
+| --- | --- | --- |
+| `presentation` | Dibujar el estado y enviar intenciones | `domain`, `:core:domain`, `:core:mvi`, `:core:designsystem` |
+| `domain` | Reglas de negocio, modelos y contratos | `:core:domain` |
+| `data` | Implementar los contratos | `domain`, `:core:domain`, `:core:data` |
 
 ## Dependencias
 
 ```mermaid
 flowchart TD
-    app[":app"] --> auth[":feature:auth"]
-    app --> transactions[":feature:transactions"]
-    app -. "solo para DI" .-> data[":core:data"]
-    auth --> domain[":core:domain"]
-    transactions --> domain
-    data --> domain
-    auth --> designsystem[":core:designsystem"]
-    transactions --> designsystem
-    auth --> mvi[":core:mvi"]
-    transactions --> mvi
+    app[":app"] --> feature
+    subgraph feature [":feature:x"]
+        presentation --> domain
+        data --> domain
+    end
+    presentation --> ui[":core:designsystem y :core:mvi"]
+    data --> coredata[":core:data"]
+    domain --> coredomain[":core:domain"]
+    coredata --> coredomain
 ```
 
-`:app` también usa `:core:designsystem` y `:core:domain`. `:core:testing` depende de `:core:domain` y solo se usa en pruebas.
+`:app` también usa `:core:designsystem`, `:core:domain` y, solo para DI, `:core:data`.
 
-Gradle hace cumplir estas reglas:
+Gradle hace cumplir dos reglas, y romperlas impide compilar:
 
-- `:core:domain` es un módulo de Kotlin puro. Una clase de Android ahí no compila.
-- El plugin `challenge.android.feature` no incluye `:core:data`. Una pantalla que intente usar la capa de datos no compila.
+- **Un feature no ve a otro.** `challenge.android.feature` solo incluye módulos de `:core`.
+- **`:core:domain` es Kotlin puro.** Una clase de Android ahí no compila.
 
-## Capas
+Dentro de un feature, Gradle no separa los paquetes. Estas dos reglas se cuidan en la revisión de cada pull request:
 
-| Capa | Módulos | Responsabilidad |
-| --- | --- | --- |
-| Presentación | `:feature:*`, `:core:mvi`, `:core:designsystem` | Dibujar el estado y enviar intenciones |
-| Dominio | `:core:domain` | Reglas de negocio, modelos y contratos de los repositorios |
-| Datos | `:core:data` | Implementar los contratos con JSON, DataStore y Keystore |
+- `domain` no importa Android, `data` ni `presentation`.
+- `presentation` no importa `data` ni `:core:data`.
 
-El dominio define las interfaces de los repositorios y `:core:data` las implementa. Hilt une ambas partes desde `:app`.
+El dominio define las interfaces de los repositorios y la capa de datos las implementa. Hilt une ambas partes desde `:app`.
 
 ## MVI
 
@@ -57,17 +86,19 @@ El texto de los campos es la excepción. Compose lo guarda en `TextFieldState` y
 
 | Quiero agregar | Va en |
 | --- | --- |
-| Una regla de negocio | Un use case en `:core:domain` |
-| Una fuente de datos | `:core:data`, detrás de una interfaz del dominio |
+| Una regla de negocio | Un use case en el `domain` de su feature |
+| Algo que usan varios features | `:core:domain` o `:core:data` |
+| Una fuente de datos | El `data` de su feature, detrás de una interfaz de su dominio |
 | Un componente que usan varias pantallas | `:core:designsystem` |
-| Un componente de una sola pantalla | Su módulo `:feature` |
-| Un fake para pruebas | `:core:testing` |
+| Un componente de una sola pantalla | El `presentation` de su feature |
+| Un fake para pruebas | Las pruebas de su feature, o `:core:testing` si es compartido |
 | Configuración de Gradle compartida | Un plugin en `build-logic/` |
 
-Un módulo de pantallas nuevo solo necesita aplicar `challenge.android.feature` y definir su `namespace`.
+Un feature nuevo es un módulo que aplica `challenge.android.feature`, define su `namespace` y contiene los tres paquetes.
 
 ## Decisiones
 
+- **Capas por feature.** Todo lo de un feature está junto, y se puede cambiar o quitar sin tocar a los demás. Las capas son paquetes y no módulos, porque con tres pantallas tres módulos por feature agregan más configuración que valor. A cambio, el compilador no vigila los límites entre capas.
 - **Sin Room ni Paging.** Son 500 registros locales de solo lectura por usuario y caben en memoria. El repositorio es una interfaz, así que se pueden agregar sin tocar el dominio ni las pantallas.
 - **Fakes en lugar de mocks.** Prueban comportamiento y no llamadas, y se comparten entre módulos.
 - **Navigation 3.** El historial es una lista que controla la app, lo que permite vaciarlo al cerrar sesión.
