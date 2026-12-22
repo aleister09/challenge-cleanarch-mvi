@@ -77,7 +77,7 @@ fun TransactionsScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TransactionsContent(
+internal fun TransactionsContent(
     state: TransactionsState,
     onIntent: (TransactionsIntent) -> Unit,
     modifier: Modifier = Modifier,

@@ -38,4 +38,4 @@ Ese tema necesita los colores en XML. Son copias de los de `:core:designsystem`,
 
 ## Pruebas
 
-`SplashViewModelTest` cubre el destino sin sesión, con sesión activa y con sesión caducada, y que solo se navega una vez.
+`SplashViewModelTest` cubre el destino sin sesión, con sesión activa y con sesión caducada, y que solo se navega una vez. `SplashScreenTest` dibuja la pantalla en un emulador o teléfono y comprueba que avisa el destino correcto.

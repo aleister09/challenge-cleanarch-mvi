@@ -35,6 +35,14 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.truth)
     testImplementation(libs.turbine)
+
+    // Declares the empty activity where the tests draw a screen. It has to be in the app, not in the test APK.
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    androidTestImplementation(project(":core:testing"))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.truth)
 }
 
 // LayersTest reads the code of the features, so a change in it must run the test again.
