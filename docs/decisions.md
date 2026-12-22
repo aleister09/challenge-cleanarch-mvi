@@ -64,6 +64,9 @@ El detalle está en [domain.md](domain.md) y [architecture.md](architecture.md#m
 | El token dura 30 minutos como máximo | Limita el uso de un token robado | Una lista ya cargada sigue a la vista si hay actividad |
 | La contraseña no está en el estado de la pantalla | Nunca se escribe en lo que guarda Android | Girar el teléfono la borra |
 | `FLAG_SECURE` en toda la app | Bloquea capturas, grabaciones y la vista de apps recientes | Tampoco se puede grabar una demostración |
+| Sin respaldos, en la nube ni al cambiar de teléfono | Los datos de la app no salen del teléfono. Desde Android 12, `allowBackup="false"` no siempre basta, así que también se excluyen todas las carpetas | Al cambiar de teléfono hay que volver a entrar |
+| R8 en la versión release | Dificulta leer el código y quita lo que no se usa | No impide la ingeniería inversa ni cifra los JSON |
+| APK release firmado con la llave de debug | Se puede instalar sin guardar una llave privada en el repositorio | Una app publicada necesita su propia llave |
 | Sin permiso de Internet | La app no puede enviar datos | Un servidor real lo necesitaría |
 
 El detalle, los límites y lo que se agregaría en producción están en [security.md](security.md), [login.md](login.md) y [session.md](session.md).
@@ -75,6 +78,7 @@ El detalle, los límites y lo que se agregaría en producción están en [securi
 | Fakes en lugar de mocks | Prueban comportamiento y no llamadas, y se comparten entre módulos | Hay que escribirlos |
 | Reloj inyectado | El bloqueo y la caducidad se prueban sin esperar 5 minutos | Todo el código que usa la hora lo recibe |
 | `UserIsolationTest` con las piezas reales | Demuestra el aislamiento desde el use case hasta los JSON | El cifrado es falso, porque Keystore solo existe en un dispositivo |
+| Las pruebas de cada pantalla reciben un estado | Cubren casos difíciles de provocar, como un error, sin preparar datos | No prueban la app completa. Eso lo hace `MultiUserTest`, con el grafo real de Hilt |
 | Pruebas instrumentadas en un dispositivo, no en el CI | El CI se mantiene rápido y simple | Hay que correrlas a mano antes de integrar |
 | CI en cada pull request, no en cada push | Cada commit ya se valida en local | Un error puede verse hasta abrir el pull request |
 | ktlint | Un solo formato, revisado por el CI | Ninguno relevante |

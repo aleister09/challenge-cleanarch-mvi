@@ -24,13 +24,16 @@ Trabajé con mensajes cortos en una conversación por fase. Los prompts de este 
 | PR 3 | 107 | 264,499 | 10,670,686 | 94,210 |
 | PR 4 | 123 | 295,020 | 13,647,268 | 77,331 |
 | PR 5 | 83 | 228,584 | 8,351,275 | 53,961 |
-| **Subtotal** | **164,218** | **1,542,046** | **70,625,822** | **479,931** |
-| Fase 6 | Pendiente | Pendiente | Pendiente | Pendiente |
-| Coordinación y este documento | Pendiente | Pendiente | Pendiente | Pendiente |
+| PR 6 | 64 | 283,574 | 7,624,439 | 38,025 |
+| PR 7 | 42,166 | 484,210 | 10,302,675 | 60,750 |
+| Coordinación | 742 | 270,610 | 42,360,836 | 46,735 |
+| **Total** | **207,190** | **2,580,440** | **130,913,772** | **625,441** |
 
 - **Fuente:** el contador de uso que Claude Code guarda en cada conversación. No son estimaciones.
 - **Modelo:** Claude Opus 5.6.
 - **El plan y el PR 1 comparten fila** porque se hicieron en la misma conversación.
+- **El PR 6 agrega este documento, el plan y las decisiones.** Su cifra llega hasta el 22 de diciembre de 2026, antes de los últimos ajustes, porque un documento no puede contar los tokens de su propia edición final.
+- **La coordinación** es la conversación que repartió el trabajo entre las fases y resumió sus avances.
 - **La lectura de caché es la cifra más alta** porque en cada paso el modelo vuelve a leer la conversación anterior. Es el mismo texto contado muchas veces, no texto nuevo.
 
 ## Plan de implementación
@@ -192,17 +195,17 @@ Borra la pantalla temporal de la fase anterior.
 Separa lo que cubre una prueba automática de lo que solo puedo confirmar en mi dispositivo.
 ```
 
-## Fase 6: cierre
+## PR 7: cierre
 
-En curso. Esta sección se completa al integrar el pull request.
+[Fase 6: pruebas instrumentadas, R8 y README](https://github.com/aleister09/challenge-cleanarch-mvi/pull/7)
 
 ```text
 Implementa la fase 6, el cierre, en la rama phase/6-release. Crea un commit a la vez y espera mi aprobación.
 
 1. Pruebas instrumentadas de Splash, Login y transacciones, con cada estado. Comprueba que la contraseña empieza oculta y que no se restaura.
 2. Prueba completa con dos usuarios en la app real: entra Ana, sale y entra Luis. Revisa por id que las 500 filas sean de Luis y ninguna de Ana. Comprueba también que el bloqueo de una persona no afecta a la otra.
-3. R8 activado en la versión release y respaldos desactivados.
-4. README completo.
+3. R8 activado en la versión release, firmada con la llave de debug solo para poder instalarla. Respaldos desactivados en la nube y al cambiar de teléfono, también desde Android 12.
+4. README con imágenes de las pantallas, cómo ejecutar la app, qué probar y un resumen de arquitectura, seguridad y pruebas.
 
 Las pruebas instrumentadas las corro yo en mi dispositivo. No agregues un emulador al CI.
 ```
