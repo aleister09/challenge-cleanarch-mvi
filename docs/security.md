@@ -8,9 +8,9 @@ La app no se conecta a un servidor, pero se diseña como si existiera. Este docu
 
 1. **La identidad sale de la sesión.** Ninguna pantalla ni use case recibe un id de usuario para pedir transacciones.
 2. **El servidor simulado autoriza.** Recibe el token, resuelve a quién pertenece y entrega solo sus registros.
-3. **El repositorio verifica.** Si un registro trae otro dueño, descarta toda la respuesta y devuelve un error.
+3. **El dominio verifica.** Si un registro trae otro dueño, `GetTransactionsUseCase` [descarta toda la respuesta](transactions.md#reglas) y devuelve un error.
 4. **Salir limpia todo.** Se borran la sesión, los datos en memoria y el historial de navegación.
-5. **Las cargas tardías se cancelan.** Si A sale mientras carga su lista, el resultado no aparece en la sesión de B.
+5. **Las cargas tardías se descartan.** Si A sale mientras carga su lista, el resultado no aparece en la sesión de B.
 
 Cada regla necesita al menos una prueba automática.
 
