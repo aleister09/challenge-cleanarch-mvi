@@ -73,6 +73,7 @@ Read the matching document before you change that part. If you change the behavi
 
 - `docs/architecture.md`: modules, dependencies, MVI flow and where each thing goes.
 - `docs/domain.md`: entities, their fields and their rules.
+- `docs/login.md`: login flow, lockout rules and errors.
 - `docs/security.md`: user isolation, simulated server, risks and limits.
 
 Each flow gets its own document in `docs/`, added together with its code.
