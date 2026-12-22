@@ -24,7 +24,7 @@ Hay un archivo por usuario para que el servidor lea solo el de quien tiene la se
 | `passwordHash` | PBKDF2-HMAC-SHA256 de 32 bytes, en Base64 |
 | `passwordIterations` | Iteraciones con las que se calculó el hash |
 
-Las contraseñas están solo en el [README](../README.md#usuarios-de-prueba).
+La app no lleva las contraseñas. Están en el [README](../README.md#usuarios-de-prueba) y en `PasswordHasherTest`, que comprueba que correspondan a estos hashes.
 
 ## Transacciones
 

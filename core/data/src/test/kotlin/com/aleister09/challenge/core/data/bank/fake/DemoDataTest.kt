@@ -4,7 +4,6 @@ import com.aleister09.challenge.core.data.bank.model.TransactionDto
 import com.aleister09.challenge.core.data.bank.model.TransactionTypeDto
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
-import java.io.File
 import java.time.Instant
 import java.util.Base64
 import kotlinx.serialization.json.Json
@@ -12,9 +11,9 @@ import org.junit.Test
 
 /** Checks the JSON files that ship with the app. */
 class DemoDataTest {
-    private val users = Json.decodeFromString<List<UserRecord>>(asset("users.json"))
+    private val users = Json.decodeFromString<List<UserRecord>>(readBankAsset("users.json"))
     private val transactionsByUser = users.associate { user ->
-        user.id to Json.decodeFromString<List<TransactionDto>>(asset("transactions/${user.id}.json"))
+        user.id to Json.decodeFromString<List<TransactionDto>>(readBankAsset("transactions/${user.id}.json"))
     }
     private val allTransactions = transactionsByUser.values.flatten()
 
@@ -94,7 +93,4 @@ class DemoDataTest {
         assertThat(users.first().toString()).isEqualTo("UserRecord(***)")
         assertThat(allTransactions.first().toString()).isEqualTo("TransactionDto(***)")
     }
-
-    /** Gradle runs the tests of a module from the folder of that module. */
-    private fun asset(path: String): String = File("src/main/assets/bank/$path").readText()
 }

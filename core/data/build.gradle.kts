@@ -16,3 +16,10 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.truth)
 }
+
+// The tests read the JSON files, so a change in them must run the tests again.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets")
+        .withPropertyName("bankAssets")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}

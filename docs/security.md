@@ -36,6 +36,8 @@ Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantalla
 | Fuga por logs o red | Sin datos sensibles en logs y sin permiso de Internet |
 | Ingeniería inversa | R8 en la versión release |
 
+`PasswordHasher` calcula el hash. Es lento a propósito, así que debe correr fuera del hilo principal. Sus pruebas lo comparan con resultados publicados de PBKDF2.
+
 El número de iteraciones sigue la [guía de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
 [`Money`](domain.md#tipos-de-un-solo-valor) y [`Transaction`](domain.md#transaction) ocultan su contenido al convertirse en texto, para que no llegue a un log por accidente. [`Session`](domain.md#session) no incluye el token: ese dato se queda en `:core:data`.
