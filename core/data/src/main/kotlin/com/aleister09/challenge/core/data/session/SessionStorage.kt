@@ -11,4 +11,11 @@ interface SessionStorage {
 
     /** The token of the open session, or null when nobody is signed in. */
     suspend fun getToken(): String?
+
+    /**
+     * Deletes the session of [token], after the bank rejected it.
+     *
+     * It does nothing when another session is open, so a late answer for A cannot close the session of B.
+     */
+    suspend fun close(token: String)
 }

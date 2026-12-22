@@ -48,6 +48,10 @@ constructor(
 
     override suspend fun getToken(): String? = withLoadedSession { current.value?.token }
 
+    override suspend fun close(token: String) = withLoadedSession {
+        if (current.value?.token == token) discard()
+    }
+
     override suspend fun extendSession(expiresAt: Instant) = withLoadedSession {
         current.value?.let { store(it.copy(expiresAtMillis = expiresAt.toEpochMilli())) }
         Unit
@@ -57,8 +61,7 @@ constructor(
     override suspend fun logout() = withContext(NonCancellable) {
         val token = withLoadedSession {
             val token = current.value?.token
-            file.delete()
-            current.value = null
+            discard()
             token
         }
         // The phone is already clean. If the server fails, the token still expires on its own.
@@ -69,6 +72,11 @@ constructor(
     private fun store(session: StoredSession) {
         file.write(session)
         current.value = session
+    }
+
+    private fun discard() {
+        file.delete()
+        current.value = null
     }
 
     /** Runs [block] with the lock held, after reading the file the first time. */

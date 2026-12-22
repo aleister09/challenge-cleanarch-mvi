@@ -123,6 +123,29 @@ class EncryptedSessionRepositoryTest {
     }
 
     @Test
+    fun `closes the session of a rejected token without asking the server`() = runTest {
+        val repository = repository()
+        repository.open(LOGIN_A, EXPIRES_AT)
+
+        repository.close("token-a")
+
+        assertThat(repository.session.first()).isNull()
+        assertThat(folder.root.list()).isEmpty()
+        assertThat(bankApi.closedTokens).isEmpty()
+    }
+
+    @Test
+    fun `keeps the session of B when the token of A is rejected late`() = runTest {
+        val repository = repository()
+        repository.open(LOGIN_B, EXPIRES_AT)
+
+        repository.close("token-a")
+
+        assertThat(repository.getToken()).isEqualTo("token-b")
+        assertThat(repository().getToken()).isEqualTo("token-b")
+    }
+
+    @Test
     fun `leaves nothing of A when B signs in`() = runTest {
         val repository = repository()
         repository.open(LOGIN_A, EXPIRES_AT)

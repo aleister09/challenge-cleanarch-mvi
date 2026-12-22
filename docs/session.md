@@ -29,7 +29,7 @@ stateDiagram-v2
 - **Caducar es salir.** Al caducar se borra lo mismo que con `LogoutUseCase`.
 - **Una sesión caducada nunca se emite.** Si la app se abre con una sesión vieja guardada, se cierra antes de mostrar algo.
 - **La actividad no revive una sesión.** Si la persona toca la pantalla después de la hora de caducidad, se cierra en lugar de extenderse.
-- **Dura 30 minutos como máximo.** Es lo que vive el token del [servidor simulado](security.md#servidor-simulado). La actividad no lo alarga: al terminar, el servidor rechaza la siguiente petición y hay que entrar otra vez.
+- **Dura 30 minutos como máximo.** Es lo que vive el token del [servidor simulado](security.md#servidor-simulado). La actividad no lo alarga: al terminar, el servidor rechaza la siguiente petición, la sesión se cierra y hay que entrar otra vez.
 - **Cada sesión tiene su propia espera.** Si A sale y entra B, la caducidad de A ya no cuenta.
 
 ## Cómo se guarda

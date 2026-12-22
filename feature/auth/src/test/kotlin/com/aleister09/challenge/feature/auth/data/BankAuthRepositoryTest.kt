@@ -67,5 +67,7 @@ class BankAuthRepositoryTest {
         }
 
         override suspend fun getToken(): String? = token
+
+        override suspend fun close(token: String) = error("Not used")
     }
 }
