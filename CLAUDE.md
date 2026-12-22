@@ -26,8 +26,8 @@ Before each commit:
 
 | Module | Contents |
 | --- | --- |
-| `:app` | `MainActivity`, navigation and the Hilt graph |
-| `:feature:auth` | Splash, Login and lockout |
+| `:app` | `MainActivity`, Splash, navigation and the Hilt graph |
+| `:feature:auth` | Login and lockout |
 | `:feature:transactions` | Transaction list and amounts |
 | `:core:domain` | User, session and `Outcome`, in pure Kotlin |
 | `:core:data` | Encrypted session and simulated server |

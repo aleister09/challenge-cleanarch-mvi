@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Challenge" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- The splash that Android draws while the app starts. It looks like SplashScreen, so both read as one. -->
+    <style name="Theme.Challenge.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/designsystem_surface</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Challenge</item>
+    </style>
 </resources>

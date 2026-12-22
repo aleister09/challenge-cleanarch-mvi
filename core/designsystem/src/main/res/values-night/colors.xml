@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copies of the theme colors, for the splash that Android draws before Compose starts. -->
+    <color name="designsystem_surface">#10161D</color>
+    <color name="designsystem_primary">#A9C7EE</color>
+</resources>
