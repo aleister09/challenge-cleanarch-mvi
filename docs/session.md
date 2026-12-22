@@ -29,8 +29,16 @@ stateDiagram-v2
 - **Caducar es salir.** Al caducar se borra lo mismo que con `LogoutUseCase`.
 - **Una sesión caducada nunca se emite.** Si la app se abre con una sesión vieja guardada, se cierra antes de mostrar algo.
 - **La actividad no revive una sesión.** Si la persona toca la pantalla después de la hora de caducidad, se cierra en lugar de extenderse.
-- **Dura 30 minutos como máximo.** Es lo que vive el token del [servidor simulado](security.md#servidor-simulado). La actividad no lo alarga: al terminar, el servidor rechaza la siguiente petición, la sesión se cierra y hay que entrar otra vez.
+- **El token dura 30 minutos.** Lo decide el [servidor simulado](security.md#servidor-simulado) y la actividad no lo alarga. Después, el servidor rechaza la siguiente petición, la sesión se cierra y hay que entrar otra vez. Una lista que ya cargó sigue a la vista mientras haya actividad, porque no hace más peticiones.
 - **Cada sesión tiene su propia espera.** Si A sale y entra B, la caducidad de A ya no cuenta.
+
+## Actividad
+
+`MainActivity` avisa de la actividad y `UserActivityViewModel`, en `:app`, llama a `ExtendSessionUseCase`. Así funciona igual en todas las pantallas, y ninguna tiene que acordarse de hacerlo.
+
+- **Cuenta cualquier toque o tecla,** y también volver a la app.
+- **Se extiende una vez cada 10 segundos como máximo.** Cada extensión cifra y escribe un archivo. Por eso la sesión puede caducar hasta 10 segundos antes de cumplir 5 minutos desde el último toque.
+- **Volver a la app revisa la hora.** La espera de `ObserveSessionUseCase` se pausa cuando el teléfono duerme. Si la sesión caducó mientras tanto, se cierra en ese momento.
 
 ## Navegación
 
@@ -49,7 +57,7 @@ flowchart LR
 - **Cada ViewModel termina con su pantalla.** No queda nada de una persona en memoria para la siguiente.
 - **El historial vive en memoria.** Girar el teléfono lo conserva. Si Android cierra la app, se empieza por el [splash](splash.md).
 
-La lista de transacciones y su botón para salir se agregan en la siguiente fase. Mientras tanto, `TransactionsPlaceholder` ocupa su lugar. Todavía nadie llama a `ExtendSessionUseCase`, así que la sesión caduca a los 5 minutos de entrar.
+El botón "Salir" solo cierra la sesión. La navegación lo nota y abre Login, igual que cuando caduca.
 
 ## Cómo se guarda
 
@@ -71,7 +79,7 @@ flowchart LR
 
 ## Pruebas
 
-`NavigationViewModelTest` revisa que cerrar o perder la sesión deje solo Login. `ObserveSessionUseCaseTest`, `ExtendSessionUseCaseTest` y `LogoutUseCaseTest` cubren las reglas de la sesión, y `TokenStoreTest` la caducidad del token. El reloj y las esperas se adelantan juntos, así que no hay que esperar 5 minutos.
+`NavigationViewModelTest` revisa que cerrar o perder la sesión deje solo Login. `UserActivityViewModelTest` cubre la actividad, su límite de 10 segundos y el regreso con la sesión caducada. `ObserveSessionUseCaseTest`, `ExtendSessionUseCaseTest` y `LogoutUseCaseTest` cubren las reglas de la sesión, y `TokenStoreTest` la caducidad del token. El reloj y las esperas se adelantan juntos, así que no hay que esperar 5 minutos.
 
 `EncryptedSessionRepositoryTest` revisa el guardado con un cifrado falso. `KeystoreSessionTest` prueba el cifrado real y necesita un emulador o teléfono, porque Android Keystore no existe en la computadora:
 

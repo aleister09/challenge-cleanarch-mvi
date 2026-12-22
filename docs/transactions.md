@@ -1,6 +1,6 @@
 # Transacciones
 
-`GetTransactionsUseCase`, en `:feature:transactions`, entrega las [transacciones](domain.md#transaction) de quien tiene la [sesión](domain.md#session) abierta. La pantalla se agrega en las siguientes fases.
+`GetTransactionsUseCase`, en `:feature:transactions`, entrega las [transacciones](domain.md#transaction) de quien tiene la [sesión](domain.md#session) abierta. `TransactionsScreen` las muestra en una lista.
 
 ## Flujo
 
@@ -35,14 +35,41 @@ flowchart TD
 
 ## Errores
 
-| `TransactionsError` | Cuándo ocurre |
-| --- | --- |
-| `NoSession` | No hay sesión, caducó, cambió mientras cargaba o el servidor rechazó su token |
-| `OwnerMismatch` | La respuesta trae una transacción de otra persona |
-| `Unavailable` | No se pudieron leer, por ejemplo por un archivo dañado |
+| `TransactionsError` | Cuándo ocurre | Qué ve la persona |
+| --- | --- | --- |
+| `NoSession` | No hay sesión, caducó, cambió mientras cargaba o el servidor rechazó su token | Login |
+| `OwnerMismatch` | La respuesta trae una transacción de otra persona | Que se descartaron datos que no son de su cuenta, y "Reintentar" |
+| `Unavailable` | No se pudieron leer, por ejemplo por un archivo dañado | Que lo intente más tarde, y "Reintentar" |
+
+## Pantalla
+
+| Tipo | Valor | Significado |
+| --- | --- | --- |
+| `TransactionsIntent` | `Retry` | La persona pidió cargar otra vez después de un error |
+| `TransactionsIntent` | `Logout` | La persona tocó "Salir" |
+| `TransactionsState` | `userName` | A quién se saluda. Está vacío hasta leer la sesión |
+| `TransactionsState` | `content` | `Loading`, `Empty`, `Loaded` o `Failed`. Solo uno a la vez |
+| `TransactionsEffect` | `NavigateToLogin` | La lista no se pudo cargar porque ya no hay sesión |
+
+- **Carga al abrirse.** Girar el teléfono conserva la lista y la posición, sin pedirla otra vez.
+- **Mientras carga, se ignora otro intento.** Un doble toque en "Reintentar" no pide la lista dos veces.
+- **Sin sesión no hay mensaje de error.** Reintentar no serviría, así que se abre Login.
+- **Salir borra todo al instante.** El nombre y la lista desaparecen antes de cambiar de pantalla, y una carga pendiente se cancela. El resto está en [session.md](session.md#navegación).
+- **Agrupada por mes.** El mes se queda fijo arriba mientras sus transacciones se desplazan.
+- **Solo se dibuja lo visible.** `LazyColumn` crea las filas conforme aparecen, así que 500 no pesan más que 20.
+
+### Montos y fechas
+
+`TransactionFormatter` los convierte en texto:
+
+- **Los montos siguen las reglas de [architecture.md](architecture.md#montos-y-moneda).** El signo acompaña al color, y los lectores de pantalla dicen "Ingreso de" o "Gasto de".
+- **Las fechas usan la zona horaria y el formato de 12 o 24 horas del teléfono.** El mes también: una transacción del día 1 en UTC puede ser del mes anterior en México.
+- **Los nombres de los meses van siempre en español,** como el resto de la app.
 
 ## Pruebas
 
 `GetTransactionsUseCaseTest` cubre cada regla. El fake entrega a propósito datos incorrectos, para comprobar que el dominio los rechaza. `BankTransactionsRepositoryTest` revisa la conversión y los errores del servidor.
+
+`TransactionsReducerTest` y `TransactionsViewModelTest` cubren los estados, el reintento, la salida y las cargas que llegan tarde. `TransactionFormatterTest` cubre montos, signos, zona horaria y formato de hora.
 
 `UserIsolationTest` une todas las piezas reales para demostrar el [aislamiento entre usuarios](security.md#aislamiento-entre-usuarios).

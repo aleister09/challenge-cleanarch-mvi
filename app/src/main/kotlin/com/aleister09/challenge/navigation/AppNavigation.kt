@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.aleister09.challenge.feature.auth.presentation.LoginScreen
+import com.aleister09.challenge.feature.transactions.presentation.TransactionsScreen
 import com.aleister09.challenge.splash.SplashScreen
 
 /** Joins the screens. Each one only says what happened, and here it becomes a destination. */
@@ -31,7 +32,7 @@ fun AppNavigation(modifier: Modifier = Modifier, viewModel: NavigationViewModel 
                 LoginScreen(onLoggedIn = viewModel::openTransactions)
             }
             entry<Route.Transactions> {
-                TransactionsPlaceholder()
+                TransactionsScreen(onSessionEnded = viewModel::openLogin)
             }
         },
     )

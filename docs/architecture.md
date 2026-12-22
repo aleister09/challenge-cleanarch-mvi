@@ -6,7 +6,7 @@ La app se divide por feature. Cada feature es un módulo de Gradle con sus propi
 
 | Módulo | Qué contiene |
 | --- | --- |
-| `:app` | `MainActivity`, Splash, navegación y grafo de Hilt |
+| `:app` | `MainActivity`, Splash, navegación, aviso de actividad y grafo de Hilt |
 | `:feature:auth` | Login y bloqueo por intentos fallidos |
 | `:feature:transactions` | Lista de transacciones y montos |
 | `:core:domain` | Usuario, sesión con sus use cases y `Outcome` |
@@ -94,7 +94,7 @@ El monto viaja como entero en centavos y se convierte en texto solo al dibujarlo
 - **Región fija.** Se usa `es-MX`, para que el monto se lea igual sin importar el idioma del teléfono.
 - **El signo sale del tipo.** Un ingreso se muestra como `+$1,234.56` y un gasto como `-$1,234.56`. Así la diferencia no depende solo del color.
 
-El formato se implementa junto con la pantalla de transacciones.
+El formato está en `TransactionFormatter`, y la pantalla en [transactions.md](transactions.md#pantalla).
 
 ## MVI
 
