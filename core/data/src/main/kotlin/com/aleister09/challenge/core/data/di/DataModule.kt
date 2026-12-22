@@ -6,6 +6,12 @@ import com.aleister09.challenge.core.data.bank.fake.AndroidBankAssets
 import com.aleister09.challenge.core.data.bank.fake.BankAssets
 import com.aleister09.challenge.core.data.bank.fake.FakeBankApi
 import com.aleister09.challenge.core.data.bank.fake.TokenStore
+import com.aleister09.challenge.core.data.session.EncryptedSessionRepository
+import com.aleister09.challenge.core.data.session.KeystoreSessionCipher
+import com.aleister09.challenge.core.data.session.SessionCipher
+import com.aleister09.challenge.core.data.session.SessionFile
+import com.aleister09.challenge.core.data.session.SessionStorage
+import com.aleister09.challenge.core.domain.repository.SessionRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -27,6 +33,15 @@ internal abstract class DataModule {
     @Binds
     abstract fun bindBankAssets(assets: AndroidBankAssets): BankAssets
 
+    @Binds
+    abstract fun bindSessionRepository(repository: EncryptedSessionRepository): SessionRepository
+
+    @Binds
+    abstract fun bindSessionStorage(repository: EncryptedSessionRepository): SessionStorage
+
+    @Binds
+    abstract fun bindSessionCipher(cipher: KeystoreSessionCipher): SessionCipher
+
     companion object {
         @Provides
         fun provideClock(): Clock = Clock.systemUTC()
@@ -40,5 +55,9 @@ internal abstract class DataModule {
         @Singleton
         fun provideTokenStore(@ApplicationContext context: Context, clock: Clock): TokenStore =
             TokenStore(File(context.noBackupFilesDir, "bank_tokens.json"), clock)
+
+        @Provides
+        fun provideSessionFile(@ApplicationContext context: Context, cipher: SessionCipher): SessionFile =
+            SessionFile(File(context.noBackupFilesDir, "session"), cipher)
     }
 }

@@ -1,9 +1,8 @@
 package com.aleister09.challenge.core.data.bank.fake
 
+import com.aleister09.challenge.core.data.file.replaceContents
 import java.io.File
 import java.io.IOException
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.time.Clock
@@ -59,12 +58,8 @@ internal class TokenStore(private val file: File, private val clock: Clock) {
         return records.filter { now < Instant.ofEpochMilli(it.expiresAtMillis) }
     }
 
-    /** Replaces the file in one step, so that closing the app halfway cannot damage it. */
-    private fun write(records: List<TokenRecord>) {
-        val temporary = File(file.path + ".tmp")
-        temporary.writeText(Json.encodeToString(records))
-        Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
-    }
+    private fun write(records: List<TokenRecord>) =
+        file.replaceContents(Json.encodeToString(records).encodeToByteArray())
 
     private fun hash(token: String): String =
         encoder.encodeToString(MessageDigest.getInstance("SHA-256").digest(token.toByteArray()))
