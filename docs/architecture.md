@@ -136,9 +136,4 @@ Un feature nuevo es un módulo que aplica `challenge.android.feature`, define su
 
 ## Decisiones
 
-- **Capas por feature.** Todo lo de un feature está junto, y se puede cambiar o quitar sin tocar a los demás. Las capas son paquetes y no módulos, porque con tres pantallas tres módulos por feature agregan más configuración que valor. A cambio, el compilador no vigila los límites entre capas, y por eso existe `LayersTest`.
-- **Splash en `:app`.** No es parte del login: lee la sesión y decide si abrir Login o la lista. En `:feature:auth`, ese feature tendría que saber que existe la lista de transacciones.
-- **Sin Room ni Paging.** Son 500 registros locales de solo lectura por usuario y caben en memoria. El repositorio es una interfaz, así que se pueden agregar sin tocar el dominio ni las pantallas.
-- **Fakes en lugar de mocks.** Prueban comportamiento y no llamadas, y se comparten entre módulos.
-- **Navigation 3.** El historial es una lista que controla la app, lo que permite vaciarlo al cerrar sesión. Siempre tiene una sola pantalla y vive en memoria: girar el teléfono lo conserva, pero si Android cierra la app en segundo plano, se empieza otra vez por el splash.
-- **Kotlin 2.4.** Hilt 2.61 no lee metadata de Kotlin 2.5.
+Las razones de cada elección, y lo que se descartó, están en [decisions.md](decisions.md).

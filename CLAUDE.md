@@ -73,6 +73,7 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 Read the matching document before you change that part. If you change the behavior, update the document and the tests in the same pull request.
 
 - `docs/architecture.md`: modules, dependencies, MVI flow and where each thing goes.
+- `docs/decisions.md`: every technical decision, its reason and its cost.
 - `docs/demo-data.md`: demo users, the JSON files and the script that creates them.
 - `docs/domain.md`: entities, their fields and their rules.
 - `docs/implementation-plan.md`: the original plan, kept as a record. Do not update it; the other documents win.
