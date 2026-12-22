@@ -43,7 +43,7 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 
 - `:core:domain` does not depend on Android or on any other module.
 - The `domain` package of a feature imports only `:core:domain`: no Android, `data` or `presentation`.
-- The `presentation` package does not import `data` or `:core:data`. The compiler does not check this inside a feature, so check the imports.
+- The `presentation` package does not import `data` or `:core:data`. The compiler does not check the layers inside a feature; `LayersTest` in `:app` does.
 - Features do not depend on each other.
 - Each screen defines `Intent`, `State` and `Effect`. The reducer is a pure function.
 - Expected errors are sealed types in the domain, not exceptions.

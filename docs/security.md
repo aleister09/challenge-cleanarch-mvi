@@ -80,6 +80,8 @@ El número de iteraciones sigue la [guía de OWASP](https://cheatsheetseries.owa
 
 Los hashes y los JSON viajan en el APK, así que alguien con herramientas puede extraerlos. El servidor simulado demuestra el diseño, pero no sustituye la protección de un servidor real.
 
+El bloqueo se guarda en el teléfono, así que borrar los datos de la app lo quita. En producción lo guarda el servidor.
+
 El bloqueo y la caducidad usan la hora del teléfono. Adelantar el reloj termina antes el bloqueo, y atrasarlo alarga la sesión. En producción, el servidor controla ambos con su propia hora.
 
 En producción se agregaría:

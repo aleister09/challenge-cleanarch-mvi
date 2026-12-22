@@ -22,4 +22,14 @@ dependencies {
     implementation(project(":feature:transactions"))
 
     implementation(libs.androidx.activity.compose)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.truth)
+}
+
+// LayersTest reads the code of the features, so a change in it must run the test again.
+tasks.withType<Test>().configureEach {
+    inputs.files(fileTree("../feature") { include("*/src/main/**/*.kt") })
+        .withPropertyName("featureSources")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
 }
