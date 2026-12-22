@@ -7,7 +7,6 @@ import com.aleister09.challenge.core.testing.FakeSessionRepository
 import com.aleister09.challenge.feature.auth.domain.error.LoginError
 import com.aleister09.challenge.feature.auth.domain.repository.AuthRepository
 import java.time.Clock
-import java.time.Duration
 
 /** Keeps accounts in memory and opens the session in [sessionRepository]. Add accounts with [addAccount]. */
 class FakeAuthRepository(private val sessionRepository: FakeSessionRepository, private val clock: Clock) :
@@ -32,12 +31,8 @@ class FakeAuthRepository(private val sessionRepository: FakeSessionRepository, p
 
         val account = accounts[username]?.takeIf { it.password == password }
             ?: return Outcome.Failure(LoginError.InvalidCredentials)
-        val session = Session(account.user, expiresAt = clock.instant() + SESSION_DURATION)
+        val session = Session(account.user, expiresAt = clock.instant() + Session.INACTIVITY_TIMEOUT)
         sessionRepository.session.value = session
         return Outcome.Success(session)
-    }
-
-    private companion object {
-        val SESSION_DURATION: Duration = Duration.ofMinutes(5)
     }
 }

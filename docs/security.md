@@ -28,7 +28,7 @@ Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantalla
 | Adivinar contraseñas | [Bloqueo de 5 minutos](login.md#reglas) tras 5 intentos fallidos, que se conserva al reiniciar la app |
 | Descubrir qué usuarios existen | Mismo mensaje y mismo trabajo de cómputo, exista o no el usuario |
 | Robo de la sesión guardada | Sesión cifrada con AES-GCM y llave en Android Keystore |
-| Teléfono desatendido | La sesión caduca tras 5 minutos de inactividad |
+| Teléfono desatendido | La sesión [caduca tras 5 minutos de inactividad](session.md#reglas) |
 | Capturas de pantalla | `FLAG_SECURE` en Login y Transacciones |
 | Copias de seguridad | Respaldo desactivado para los datos de la app |
 | Fuga por logs o red | Sin datos sensibles en logs y sin permiso de Internet |
@@ -44,7 +44,7 @@ La contraseña vive solo en el campo de texto. `ChallengePasswordField` recibe u
 
 Los hashes y los JSON viajan en el APK, así que alguien con herramientas puede extraerlos. El servidor simulado demuestra el diseño, pero no sustituye la protección de un servidor real.
 
-El bloqueo usa la hora del teléfono, así que adelantar el reloj lo termina antes. En producción, el servidor cuenta los intentos con su propia hora.
+El bloqueo y la caducidad usan la hora del teléfono. Adelantar el reloj termina antes el bloqueo, y atrasarlo alarga la sesión. En producción, el servidor controla ambos con su propia hora.
 
 En producción se agregaría:
 

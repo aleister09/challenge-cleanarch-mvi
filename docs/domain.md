@@ -54,6 +54,8 @@ La sesión abierta. Solo puede haber una a la vez.
 | `user` | `User` | Quién entró |
 | `expiresAt` | `Instant` | Momento en que caduca |
 
+Dura 5 minutos sin actividad (`Session.INACTIVITY_TIMEOUT`). El flujo completo está en [session.md](session.md).
+
 No incluye el token, que se queda en `:core:data`.
 
 ## Transaction

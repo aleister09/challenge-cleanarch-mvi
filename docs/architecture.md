@@ -9,7 +9,7 @@ La app se divide por feature. Cada feature es un módulo de Gradle con sus propi
 | `:app` | `MainActivity`, navegación y grafo de Hilt |
 | `:feature:auth` | Splash, Login y bloqueo por intentos fallidos |
 | `:feature:transactions` | Lista de transacciones y montos |
-| `:core:domain` | Usuario, sesión y `Outcome` |
+| `:core:domain` | Usuario, sesión con sus use cases y `Outcome` |
 | `:core:data` | Sesión cifrada y servidor simulado |
 | `:core:designsystem` | Tema y componentes de Material 3 |
 | `:core:mvi` | Clase base de los ViewModels |
