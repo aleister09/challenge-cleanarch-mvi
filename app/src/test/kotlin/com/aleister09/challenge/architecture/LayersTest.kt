@@ -25,7 +25,13 @@ class LayersTest {
 
         // Without this, a wrong path would make the test pass without reading anything.
         assertThat(layers.map { (feature, layer) -> feature to layer })
-            .containsAtLeast("auth" to "domain", "auth" to "data", "transactions" to "domain", "transactions" to "data")
+            .containsAtLeast(
+                "auth" to "domain",
+                "auth" to "data",
+                "auth" to "presentation",
+                "transactions" to "domain",
+                "transactions" to "data",
+            )
         assertThat(
             layers.flatMap { (feature, layer, file) ->
                 forbiddenImports(feature, layer, file.readText()).map { "${file.name}: $it" }

@@ -6,14 +6,14 @@ La app se divide por feature. Cada feature es un módulo de Gradle con sus propi
 
 | Módulo | Qué contiene |
 | --- | --- |
-| `:app` | `MainActivity`, navegación y grafo de Hilt |
-| `:feature:auth` | Splash, Login y bloqueo por intentos fallidos |
+| `:app` | `MainActivity`, Splash, navegación y grafo de Hilt |
+| `:feature:auth` | Login y bloqueo por intentos fallidos |
 | `:feature:transactions` | Lista de transacciones y montos |
 | `:core:domain` | Usuario, sesión con sus use cases y `Outcome` |
 | `:core:data` | Sesión cifrada y servidor simulado |
 | `:core:designsystem` | Tema y componentes de Material 3 |
 | `:core:mvi` | Clase base de los ViewModels |
-| `:core:testing` | Fakes compartidos, solo para pruebas |
+| `:core:testing` | Fakes y reglas compartidas, solo para pruebas |
 
 La sesión está en `:core` porque no es solo de `auth`: la lista de transacciones la necesita para saber quién entró y para salir, y la navegación la observa para volver a Login.
 
@@ -50,7 +50,7 @@ flowchart TD
     coredata --> coredomain
 ```
 
-`:app` también usa `:core:designsystem`, `:core:domain` y, solo para DI, `:core:data`.
+`:app` también usa `:core:designsystem`, `:core:domain`, `:core:mvi` y, solo para DI, `:core:data`.
 
 Gradle hace cumplir dos reglas, y romperlas impide compilar:
 
@@ -112,6 +112,11 @@ flowchart LR
 - **Reducer:** función pura que recibe el estado actual y un resultado, y devuelve el estado nuevo.
 - **Effect:** algo que ocurre una sola vez, como navegar.
 
+Todos los ViewModels heredan de `MviViewModel`, en `:core:mvi`:
+
+- **El estado cambia solo con `updateState`,** que aplica el reducer. Dos cambios al mismo tiempo no se pisan.
+- **Un efecto se entrega una sola vez.** Si la pantalla no está escuchando, por ejemplo mientras gira el teléfono, el efecto la espera.
+
 El texto de los campos es la excepción. Compose lo guarda en `TextFieldState` y viaja al ViewModel solo al enviar. Así la contraseña nunca forma parte del `State`.
 
 ## Dónde va cada cosa
@@ -132,7 +137,8 @@ Un feature nuevo es un módulo que aplica `challenge.android.feature`, define su
 ## Decisiones
 
 - **Capas por feature.** Todo lo de un feature está junto, y se puede cambiar o quitar sin tocar a los demás. Las capas son paquetes y no módulos, porque con tres pantallas tres módulos por feature agregan más configuración que valor. A cambio, el compilador no vigila los límites entre capas, y por eso existe `LayersTest`.
+- **Splash en `:app`.** No es parte del login: lee la sesión y decide si abrir Login o la lista. En `:feature:auth`, ese feature tendría que saber que existe la lista de transacciones.
 - **Sin Room ni Paging.** Son 500 registros locales de solo lectura por usuario y caben en memoria. El repositorio es una interfaz, así que se pueden agregar sin tocar el dominio ni las pantallas.
 - **Fakes en lugar de mocks.** Prueban comportamiento y no llamadas, y se comparten entre módulos.
-- **Navigation 3.** El historial es una lista que controla la app, lo que permite vaciarlo al cerrar sesión.
+- **Navigation 3.** El historial es una lista que controla la app, lo que permite vaciarlo al cerrar sesión. Siempre tiene una sola pantalla y vive en memoria: girar el teléfono lo conserva, pero si Android cierra la app en segundo plano, se empieza otra vez por el splash.
 - **Kotlin 2.4.** Hilt 2.61 no lee metadata de Kotlin 2.5.
