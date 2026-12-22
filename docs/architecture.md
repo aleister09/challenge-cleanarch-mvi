@@ -13,7 +13,7 @@ La app se divide por feature. Cada feature es un módulo de Gradle con sus propi
 | `:core:data` | Sesión cifrada y servidor simulado |
 | `:core:designsystem` | Tema y componentes de Material 3 |
 | `:core:mvi` | Clase base de los ViewModels |
-| `:core:testing` | Fakes compartidos, solo para pruebas |
+| `:core:testing` | Fakes y reglas compartidas, solo para pruebas |
 
 La sesión está en `:core` porque no es solo de `auth`: la lista de transacciones la necesita para saber quién entró y para salir, y la navegación la observa para volver a Login.
 
