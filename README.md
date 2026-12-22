@@ -61,7 +61,7 @@ Cada feature es un módulo de Gradle con sus capas de Clean Architecture como pa
 - **Dependencias hacia el dominio.** `presentation` y `data` dependen de `domain`, y `domain` no depende de ninguna. Una prueba revisa los imports.
 - **MVI en cada pantalla.** Entra un `Intent`, un reducer puro calcula el `State`, y un `Effect` navega una sola vez.
 
-Los diagramas y las decisiones están en [docs/architecture.md](docs/architecture.md).
+Los diagramas están en [docs/architecture.md](docs/architecture.md), y las razones de cada elección en [docs/decisions.md](docs/decisions.md).
 
 ## Seguridad
 
@@ -97,7 +97,8 @@ Cada pull request pasa por GitHub Actions: formato con ktlint, pruebas unitarias
 
 | Documento | Contenido |
 | --- | --- |
-| [architecture.md](docs/architecture.md) | Módulos, capas, MVI y decisiones |
+| [architecture.md](docs/architecture.md) | Módulos, capas y MVI |
+| [decisions.md](docs/decisions.md) | Decisiones técnicas, sus razones y lo que se descartó |
 | [domain.md](docs/domain.md) | Entidades, sus campos y sus reglas |
 | [splash.md](docs/splash.md) | Primera pantalla y destino inicial |
 | [login.md](docs/login.md) | Login, bloqueo y errores |
@@ -105,5 +106,7 @@ Cada pull request pasa por GitHub Actions: formato con ktlint, pruebas unitarias
 | [session.md](docs/session.md) | Caducidad, actividad y cierre de sesión |
 | [security.md](docs/security.md) | Aislamiento, servidor simulado, riesgos y límites |
 | [demo-data.md](docs/demo-data.md) | Usuarios y transacciones de prueba |
+| [implementation-plan.md](docs/implementation-plan.md) | El plan con el que se construyó la app |
+| [ai-usage.md](docs/ai-usage.md) | Uso de IA: prompts y consumo de tokens |
 
 [CLAUDE.md](CLAUDE.md) resume las reglas del proyecto para trabajar con asistentes de IA.
