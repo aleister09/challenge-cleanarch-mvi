@@ -72,9 +72,12 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 Read the matching document before you change that part. If you change the behavior, update the document and the tests in the same pull request.
 
 - `docs/architecture.md`: modules, dependencies, MVI flow and where each thing goes.
+- `docs/domain.md`: entities, their fields and their rules.
 - `docs/security.md`: user isolation, simulated server, risks and limits.
 
 Each flow gets its own document in `docs/`, added together with its code.
+
+When a document mentions a domain entity, link to its section in `docs/domain.md` instead of describing its fields again.
 
 ## Skills
 

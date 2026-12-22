@@ -36,6 +36,8 @@ Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantalla
 
 El número de iteraciones sigue la [guía de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
+[`Money`](domain.md#tipos-de-un-solo-valor) y [`Transaction`](domain.md#transaction) ocultan su contenido al convertirse en texto, para que no llegue a un log por accidente. [`Session`](domain.md#session) no incluye el token: ese dato se queda en `:core:data`.
+
 La contraseña vive solo en el campo de texto. `ChallengePasswordField` recibe un `TextFieldState` creado con `remember`, porque `rememberTextFieldState` la escribiría en el estado que guarda Android.
 
 ## Límites

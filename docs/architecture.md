@@ -64,6 +64,24 @@ Dentro de un feature, Gradle no separa los paquetes. Estas dos reglas se cuidan 
 
 El dominio define las interfaces de los repositorios y la capa de datos las implementa. Hilt une ambas partes desde `:app`.
 
+## Montos y moneda
+
+El monto viaja como entero en centavos y se convierte en texto solo al dibujarlo:
+
+| Capa | Forma | Ejemplo |
+| --- | --- | --- |
+| Datos | Entero en centavos en el JSON | `123456` |
+| Dominio | [`Money`](domain.md#tipos-de-un-solo-valor) | `Money(123456)` |
+| Presentación | Texto en pesos mexicanos | `$1,234.56` |
+
+- **Sin decimales binarios.** `Double` no puede representar todos los centavos. Para dar formato se usa `Money.toBigDecimal()`, que es exacto.
+- **El dominio no da formato.** El símbolo y los separadores son de presentación, así que van en la presentación de `:feature:transactions`.
+- **Una sola moneda.** Toda la app usa pesos mexicanos (MXN), por eso `Money` no guarda la moneda. Para manejar varias habría que agregarle ese campo.
+- **Región fija.** Se usa `es-MX`, para que el monto se lea igual sin importar el idioma del teléfono.
+- **El signo sale del tipo.** Un ingreso se muestra como `+$1,234.56` y un gasto como `-$1,234.56`. Así la diferencia no depende solo del color.
+
+El formato se implementa junto con la pantalla de transacciones.
+
 ## MVI
 
 ```mermaid
