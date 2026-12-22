@@ -8,9 +8,9 @@ La app no se conecta a un servidor, pero se diseña como si existiera. Este docu
 
 1. **La identidad sale de la sesión.** Ninguna pantalla ni use case recibe un id de usuario para pedir transacciones.
 2. **El servidor simulado autoriza.** Recibe el token, resuelve a quién pertenece y entrega solo sus registros.
-3. **El repositorio verifica.** Si un registro trae otro dueño, descarta toda la respuesta y devuelve un error.
+3. **El dominio verifica.** Si un registro trae otro dueño, `GetTransactionsUseCase` [descarta toda la respuesta](transactions.md#reglas) y devuelve un error.
 4. **Salir limpia todo.** Se borran la sesión, los datos en memoria y el historial de navegación.
-5. **Las cargas tardías se cancelan.** Si A sale mientras carga su lista, el resultado no aparece en la sesión de B.
+5. **Las cargas tardías se descartan.** Si A sale mientras carga su lista, el resultado no aparece en la sesión de B.
 
 Cada regla necesita al menos una prueba automática.
 
@@ -25,10 +25,10 @@ Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantalla
 | Riesgo | Medida |
 | --- | --- |
 | Contraseñas expuestas | PBKDF2-HMAC-SHA256 con sal única y 600,000 iteraciones, y comparación en tiempo constante |
-| Adivinar contraseñas | Bloqueo temporal tras 5 intentos fallidos, que se conserva al reiniciar la app |
+| Adivinar contraseñas | [Bloqueo de 5 minutos](login.md#reglas) tras 5 intentos fallidos, que se conserva al reiniciar la app |
 | Descubrir qué usuarios existen | Mismo mensaje y mismo trabajo de cómputo, exista o no el usuario |
 | Robo de la sesión guardada | Sesión cifrada con AES-GCM y llave en Android Keystore |
-| Teléfono desatendido | La sesión caduca tras 5 minutos de inactividad |
+| Teléfono desatendido | La sesión [caduca tras 5 minutos de inactividad](session.md#reglas) |
 | Capturas de pantalla | `FLAG_SECURE` en Login y Transacciones |
 | Copias de seguridad | Respaldo desactivado para los datos de la app |
 | Fuga por logs o red | Sin datos sensibles en logs y sin permiso de Internet |
@@ -36,11 +36,15 @@ Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantalla
 
 El número de iteraciones sigue la [guía de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
+[`Money`](domain.md#tipos-de-un-solo-valor) y [`Transaction`](domain.md#transaction) ocultan su contenido al convertirse en texto, para que no llegue a un log por accidente. [`Session`](domain.md#session) no incluye el token: ese dato se queda en `:core:data`.
+
 La contraseña vive solo en el campo de texto. `ChallengePasswordField` recibe un `TextFieldState` creado con `remember`, porque `rememberTextFieldState` la escribiría en el estado que guarda Android.
 
 ## Límites
 
 Los hashes y los JSON viajan en el APK, así que alguien con herramientas puede extraerlos. El servidor simulado demuestra el diseño, pero no sustituye la protección de un servidor real.
+
+El bloqueo y la caducidad usan la hora del teléfono. Adelantar el reloj termina antes el bloqueo, y atrasarlo alarga la sesión. En producción, el servidor controla ambos con su propia hora.
 
 En producción se agregaría:
 

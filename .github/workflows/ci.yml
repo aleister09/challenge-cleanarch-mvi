@@ -2,6 +2,9 @@ name: CI
 
 on:
   pull_request:
+  # Saves the dependency cache on main, the only one that every pull request can read.
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +29,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          cache: gradle
+
+      # setup-java drops its whole cache when a Gradle file changes. This one starts
+      # from the latest cache, so only new dependencies are downloaded.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle.properties', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
 
       - name: Check format
         run: ./gradlew ktlintCheck

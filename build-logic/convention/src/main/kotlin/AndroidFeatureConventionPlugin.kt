@@ -1,9 +1,10 @@
+import com.aleister09.challenge.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.project
 
-/** Presentation modules see the domain, the design system and MVI, but never :core:data. */
+/** A feature with its own domain, data and presentation packages. It sees :core, but never another feature. */
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("challenge.android.library")
@@ -11,10 +12,15 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
         pluginManager.apply("challenge.hilt")
 
         dependencies {
+            add("implementation", project(":core:data"))
             add("implementation", project(":core:designsystem"))
             add("implementation", project(":core:domain"))
             add("implementation", project(":core:mvi"))
+
             add("testImplementation", project(":core:testing"))
+            add("testImplementation", libs.findLibrary("junit").get())
+            add("testImplementation", libs.findLibrary("kotlinx-coroutines-test").get())
+            add("testImplementation", libs.findLibrary("truth").get())
         }
     }
 }
