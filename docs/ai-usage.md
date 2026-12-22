@@ -25,7 +25,7 @@ Trabajé con mensajes cortos en una conversación por fase. Los prompts de este 
 | PR 4 | 123 | 295,020 | 13,647,268 | 77,331 |
 | PR 5 | 83 | 228,584 | 8,351,275 | 53,961 |
 | **Subtotal** | **164,218** | **1,542,046** | **70,625,822** | **479,931** |
-| PR 6 | Pendiente | Pendiente | Pendiente | Pendiente |
+| Fase 6 | Pendiente | Pendiente | Pendiente | Pendiente |
 | Coordinación y este documento | Pendiente | Pendiente | Pendiente | Pendiente |
 
 - **Fuente:** el contador de uso que Claude Code guarda en cada conversación. No son estimaciones.
@@ -192,7 +192,7 @@ Borra la pantalla temporal de la fase anterior.
 Separa lo que cubre una prueba automática de lo que solo puedo confirmar en mi dispositivo.
 ```
 
-## PR 6: cierre
+## Fase 6: cierre
 
 En curso. Esta sección se completa al integrar el pull request.
 
