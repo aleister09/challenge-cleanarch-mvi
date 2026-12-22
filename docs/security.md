@@ -65,9 +65,9 @@ Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantalla
 | Robo de la sesión guardada | [Sesión cifrada](session.md#cómo-se-guarda) con AES-256-GCM y llave en Android Keystore |
 | Teléfono desatendido | La sesión [caduca tras 5 minutos de inactividad](session.md#reglas) |
 | Capturas de pantalla | `FLAG_SECURE` en toda la app. También bloquea grabaciones y oculta el contenido en las apps recientes |
-| Copias de seguridad | Respaldo desactivado para los datos de la app |
+| Copias de seguridad | [Respaldo desactivado](#respaldos), en la nube y al cambiar de teléfono |
 | Fuga por logs o red | Sin datos sensibles en logs y sin permiso de Internet |
-| Ingeniería inversa | R8 en la versión release |
+| Ingeniería inversa | [R8 en la versión release](#versión-release) |
 
 [`Money`](domain.md#tipos-de-un-solo-valor) y [`Transaction`](domain.md#transaction) ocultan su contenido al convertirse en texto, para que no llegue a un log por accidente. [`Session`](domain.md#session) no incluye el token: ese dato se queda en `:core:data`.
 
@@ -86,6 +86,21 @@ Un hash rápido, como SHA-256, permite probar muchísimas contraseñas por segun
 El número de iteraciones sigue la [guía de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), que recomienda Argon2id como primera opción y también acepta PBKDF2. En producción el hash se calcula en el servidor, donde Argon2id sería la mejor elección.
 
 `PasswordHasher` es lento a propósito, así que corre fuera del hilo principal. Sus pruebas lo comparan con resultados publicados de PBKDF2.
+
+## Respaldos
+
+Ningún dato de la app sale del teléfono. Lo protegen dos medidas independientes:
+
+- **La app no participa en los respaldos.** `allowBackup="false"` los desactiva. Desde Android 12, en algunos teléfonos eso no impide copiar los datos a uno nuevo, así que `data_extraction_rules.xml` excluye todas las carpetas en los dos casos.
+- **Los archivos viven en `noBackupFilesDir`,** la carpeta que Android nunca respalda. Ahí están la sesión, los tokens del servidor simulado y los intentos de login.
+
+## Versión release
+
+`./gradlew assembleRelease` genera el APK con R8, que quita el código sin usar y cambia los nombres de clases y métodos. No hacen falta reglas propias, porque cada librería trae las suyas.
+
+R8 dificulta leer el código, pero no lo impide ni cifra los JSON.
+
+El APK se firma con la llave de debug, solo para poder instalarlo en esta demostración. Esa llave no identifica a nadie: una app publicada necesita su propia llave privada, fuera del repositorio.
 
 ## Límites
 

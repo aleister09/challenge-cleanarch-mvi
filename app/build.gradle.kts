@@ -13,6 +13,15 @@ android {
         versionName = "1.0.0"
         testInstrumentationRunner = "com.aleister09.challenge.HiltTestRunner"
     }
+
+    buildTypes {
+        release {
+            // Shrinks and obfuscates the code with R8, and removes unused resources.
+            optimization.enable = true
+            // The debug key only makes the APK of this demo installable. A published app needs its own private key.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 
 dependencies {

@@ -13,6 +13,7 @@ Kotlin, Jetpack Compose, Material 3, Navigation 3, Hilt, Clean Architecture and 
 ./gradlew :core:domain:test     # unit tests of the shared domain
 ./gradlew lintDebug             # Android lint
 ./gradlew assembleDebug         # build
+./gradlew assembleRelease       # build with R8, signed with the debug key
 ./gradlew connectedDebugAndroidTest   # Keystore, screen and end-to-end tests, need an emulator or a device
 ```
 
