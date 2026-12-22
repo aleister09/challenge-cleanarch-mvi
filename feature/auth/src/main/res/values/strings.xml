@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_login_title">Inicia sesión</string>
+    <string name="auth_login_subtitle">Entra para consultar tus transacciones.</string>
+    <string name="auth_username">Usuario</string>
+    <string name="auth_password">Contraseña</string>
+    <string name="auth_login_action">Entrar</string>
+    <string name="auth_missing_username">Escribe tu usuario</string>
+    <string name="auth_missing_password">Escribe tu contraseña</string>
+    <string name="auth_invalid_credentials">El usuario o la contraseña no son correctos.</string>
+    <string name="auth_locked_out">Demasiados intentos fallidos. Vuelve a intentarlo a las %1$s.</string>
+    <string name="auth_unavailable">No pudimos revisar tus datos. Inténtalo de nuevo.</string>
+</resources>

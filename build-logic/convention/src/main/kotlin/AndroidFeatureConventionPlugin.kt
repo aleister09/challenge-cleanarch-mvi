@@ -16,6 +16,8 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             add("implementation", project(":core:designsystem"))
             add("implementation", project(":core:domain"))
             add("implementation", project(":core:mvi"))
+            add("implementation", libs.findLibrary("androidx-hilt-lifecycle-viewmodel-compose").get())
+            add("implementation", libs.findLibrary("androidx-lifecycle-runtime-compose").get())
 
             add("testImplementation", project(":core:testing"))
             add("testImplementation", libs.findLibrary("junit").get())
