@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transactions_title">Hola, %1$s</string>
+    <string name="transactions_empty_title">Aún no tienes transacciones</string>
+    <string name="transactions_empty_message">Cuando tengas movimientos, los verás aquí.</string>
+    <string name="transactions_unavailable_title">No pudimos cargar tus transacciones</string>
+    <string name="transactions_unavailable_message">Inténtalo de nuevo más tarde.</string>
+    <string name="transactions_owner_mismatch_title">No podemos mostrar tus transacciones</string>
+    <string name="transactions_owner_mismatch_message">Recibimos datos que no son de tu cuenta y, por seguridad, los descartamos.</string>
+    <string name="transactions_retry">Reintentar</string>
+
+    <!-- What screen readers say instead of the plus or minus sign. -->
+    <string name="transactions_income_description">Ingreso de %1$s</string>
+    <string name="transactions_expense_description">Gasto de %1$s</string>
+</resources>

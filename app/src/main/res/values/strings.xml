@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Challenge</string>
-
-    <!-- Temporary, until the transactions feature has its screen. -->
-    <string name="placeholder_title">Hola, %1$s</string>
-    <string name="placeholder_message">Aquí irán tus transacciones.</string>
-    <string name="placeholder_logout">Salir</string>
 </resources>
