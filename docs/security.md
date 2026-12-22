@@ -21,7 +21,7 @@ La app no se conecta a un servidor, pero se diseña como si existiera. Este docu
 | 4 | Después de salir, el token de Ana ya no sirve y al reiniciar la app no hay sesión |
 | 5 | Si Ana sale mientras carga su lista, el resultado se descarta, entre o no Luis |
 
-El historial de navegación de la regla 4 se prueba cuando exista la navegación.
+La parte de la regla 4 sobre el historial la prueba `NavigationViewModelTest`, en `:app`: al salir o caducar la sesión, Login es la única pantalla que queda. Los datos en memoria se borran porque cada ViewModel termina con su pantalla.
 
 ## Servidor simulado
 
