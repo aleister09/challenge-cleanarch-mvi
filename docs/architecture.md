@@ -124,6 +124,7 @@ El texto de los campos es la excepción. Compose lo guarda en `TextFieldState` y
 | Un componente que usan varias pantallas | `:core:designsystem` |
 | Un componente de una sola pantalla | El `presentation` de su feature |
 | Un fake para pruebas | Las pruebas de su feature, o `:core:testing` si es compartido |
+| Una prueba con la capa de datos real | Las pruebas de su feature, con `PhoneDataLayer` de `:core:data` |
 | Configuración de Gradle compartida | Un plugin en `build-logic/` |
 
 Un feature nuevo es un módulo que aplica `challenge.android.feature`, define su `namespace` y contiene los tres paquetes.

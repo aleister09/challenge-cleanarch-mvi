@@ -12,7 +12,16 @@ La app no se conecta a un servidor, pero se diseña como si existiera. Este docu
 4. **Salir limpia todo.** Se borran la sesión, los datos en memoria y el historial de navegación.
 5. **Las cargas tardías se descartan.** Si A sale mientras carga su lista, el resultado no aparece en la sesión de B.
 
-Cada regla necesita al menos una prueba automática.
+`UserIsolationTest`, en `:feature:transactions`, demuestra estas reglas con las piezas reales, desde el use case hasta los JSON. Lo único falso es el cifrado, porque Android Keystore no existe en la computadora:
+
+| Regla | Qué comprueba |
+| --- | --- |
+| 1 y 2 | Ana y Luis entran uno después del otro y cada quien recibe solo sus 500 transacciones |
+| 3 | Si el servidor manda por error lo de Ana a Luis, no se muestra nada |
+| 4 | Después de salir, el token de Ana ya no sirve y al reiniciar la app no hay sesión |
+| 5 | Si Ana sale mientras carga su lista, el resultado se descarta, entre o no Luis |
+
+El historial de navegación de la regla 4 se prueba cuando exista la navegación.
 
 ## Servidor simulado
 

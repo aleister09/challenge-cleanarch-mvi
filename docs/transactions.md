@@ -44,3 +44,5 @@ flowchart TD
 ## Pruebas
 
 `GetTransactionsUseCaseTest` cubre cada regla. El fake entrega a propósito datos incorrectos, para comprobar que el dominio los rechaza. `BankTransactionsRepositoryTest` revisa la conversión y los errores del servidor.
+
+`UserIsolationTest` une todas las piezas reales para demostrar el [aislamiento entre usuarios](security.md#aislamiento-entre-usuarios).
