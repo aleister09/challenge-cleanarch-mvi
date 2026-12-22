@@ -1,6 +1,6 @@
 # Login
 
-`LoginUseCase`, en `:feature:auth`, valida los campos, revisa si el usuario está bloqueado y abre la [sesión](domain.md#session). La pantalla y la capa de datos se agregan en las siguientes fases.
+`LoginUseCase`, en `:feature:auth`, valida los campos, revisa si el usuario está bloqueado y abre la [sesión](domain.md#session). La pantalla se agrega en la siguiente fase.
 
 ## Flujo
 
@@ -38,6 +38,16 @@ flowchart TD
 | `LockedOut` | Hubo 5 fallos seguidos. Incluye la hora en que termina el bloqueo |
 | `Unavailable` | No se pudo revisar la contraseña, por ejemplo por un archivo dañado |
 
+## Datos
+
+| Repositorio | Qué hace |
+| --- | --- |
+| `BankAuthRepository` | Entra con el [servidor simulado](security.md#servidor-simulado) y [guarda la sesión](session.md#cómo-se-guarda) que recibe |
+| `FileLoginAttemptsRepository` | Guarda los [intentos](domain.md#loginattempts) en un archivo privado, para que reiniciar la app no quite el bloqueo |
+
+- **El archivo de intentos no guarda nombres de usuario, solo su hash.** A veces alguien escribe la contraseña en el campo equivocado, y así no queda escrita.
+- **Si el archivo se daña, la cuenta empieza de cero.** Si no se puede escribir, el bloqueo sigue en memoria hasta cerrar la app.
+
 ## Pruebas
 
-`LoginUseCaseTest` cubre cada regla con fakes. Los de auth están junto a la prueba, y los compartidos en `:core:testing`. `MutableClock` adelanta el tiempo, así que probar los 5 minutos no requiere esperar.
+`BankAuthRepositoryTest` y `FileLoginAttemptsRepositoryTest` revisan los repositorios. `LoginUseCaseTest` cubre cada regla con fakes. Los de auth están junto a la prueba, y los compartidos en `:core:testing`. `MutableClock` adelanta el tiempo, así que probar los 5 minutos no requiere esperar.

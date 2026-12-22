@@ -13,6 +13,7 @@ Kotlin, Jetpack Compose, Material 3, Navigation 3, Hilt, Clean Architecture and 
 ./gradlew :core:domain:test     # unit tests of the shared domain
 ./gradlew lintDebug             # Android lint
 ./gradlew assembleDebug         # build
+./gradlew :core:data:connectedDebugAndroidTest   # Keystore tests, need an emulator or a device
 ```
 
 Before each commit:
@@ -42,7 +43,7 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 
 - `:core:domain` does not depend on Android or on any other module.
 - The `domain` package of a feature imports only `:core:domain`: no Android, `data` or `presentation`.
-- The `presentation` package does not import `data` or `:core:data`. The compiler does not check this inside a feature, so check the imports.
+- The `presentation` package does not import `data` or `:core:data`. The compiler does not check the layers inside a feature; `LayersTest` in `:app` does.
 - Features do not depend on each other.
 - Each screen defines `Intent`, `State` and `Effect`. The reducer is a pure function.
 - Expected errors are sealed types in the domain, not exceptions.
@@ -63,7 +64,7 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 - Write code, test names, commits and this file in English. Write `docs/`, the README files and the UI text in Spanish.
 - Commits follow Conventional Commits, for example `feat(auth): add login screen`. Each commit compiles and includes its tests.
 - Pull requests are in Spanish and follow `.github/pull_request_template.md`. Check an item only after you verify it, and merge without squash.
-- Tests use fakes, not mocks. The fakes of a feature live in its `src/test`; shared ones live in `:core:testing`.
+- Tests use fakes, not mocks. The fakes of a feature live in its `src/test`; shared ones live in `:core:testing`. Tests that need the real data layer use `PhoneDataLayer`, from the test fixtures of `:core:data`.
 - Do not mention real companies or brands in code, documents, test data, commits or pull requests.
 - Kotlin stays on 2.4 until Hilt can read 2.5 metadata.
 
@@ -72,6 +73,7 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 Read the matching document before you change that part. If you change the behavior, update the document and the tests in the same pull request.
 
 - `docs/architecture.md`: modules, dependencies, MVI flow and where each thing goes.
+- `docs/demo-data.md`: demo users, the JSON files and the script that creates them.
 - `docs/domain.md`: entities, their fields and their rules.
 - `docs/login.md`: login flow, lockout rules and errors.
 - `docs/security.md`: user isolation, simulated server, risks and limits.

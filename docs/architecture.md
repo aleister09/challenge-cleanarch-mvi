@@ -57,10 +57,11 @@ Gradle hace cumplir dos reglas, y romperlas impide compilar:
 - **Un feature no ve a otro.** `challenge.android.feature` solo incluye módulos de `:core`.
 - **`:core:domain` es Kotlin puro.** Una clase de Android ahí no compila.
 
-Dentro de un feature, Gradle no separa los paquetes. Estas dos reglas se cuidan en la revisión de cada pull request:
+Dentro de un feature, Gradle no separa los paquetes. `LayersTest`, en `:app`, lee los imports de todos los features y falla si alguno rompe estas reglas:
 
-- `domain` no importa Android, `data` ni `presentation`.
+- `domain` solo importa Kotlin puro y `:core:domain`: ni Android, ni `data`, ni `presentation`.
 - `presentation` no importa `data` ni `:core:data`.
+- `data` no importa `presentation`.
 
 El dominio define las interfaces de los repositorios y la capa de datos las implementa. Hilt une ambas partes desde `:app`.
 
@@ -123,13 +124,14 @@ El texto de los campos es la excepción. Compose lo guarda en `TextFieldState` y
 | Un componente que usan varias pantallas | `:core:designsystem` |
 | Un componente de una sola pantalla | El `presentation` de su feature |
 | Un fake para pruebas | Las pruebas de su feature, o `:core:testing` si es compartido |
+| Una prueba con la capa de datos real | Las pruebas de su feature, con `PhoneDataLayer` de `:core:data` |
 | Configuración de Gradle compartida | Un plugin en `build-logic/` |
 
 Un feature nuevo es un módulo que aplica `challenge.android.feature`, define su `namespace` y contiene los tres paquetes.
 
 ## Decisiones
 
-- **Capas por feature.** Todo lo de un feature está junto, y se puede cambiar o quitar sin tocar a los demás. Las capas son paquetes y no módulos, porque con tres pantallas tres módulos por feature agregan más configuración que valor. A cambio, el compilador no vigila los límites entre capas.
+- **Capas por feature.** Todo lo de un feature está junto, y se puede cambiar o quitar sin tocar a los demás. Las capas son paquetes y no módulos, porque con tres pantallas tres módulos por feature agregan más configuración que valor. A cambio, el compilador no vigila los límites entre capas, y por eso existe `LayersTest`.
 - **Sin Room ni Paging.** Son 500 registros locales de solo lectura por usuario y caben en memoria. El repositorio es una interfaz, así que se pueden agregar sin tocar el dominio ni las pantallas.
 - **Fakes en lugar de mocks.** Prueban comportamiento y no llamadas, y se comparten entre módulos.
 - **Navigation 3.** El historial es una lista que controla la app, lo que permite vaciarlo al cerrar sesión.

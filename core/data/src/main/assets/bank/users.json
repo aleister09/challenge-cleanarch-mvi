@@ -1,0 +1,18 @@
+[
+  {
+    "id": "user-1",
+    "username": "ana",
+    "name": "Ana López",
+    "passwordSalt": "mtS4Vu+KLsYrPHtsLEUo2Q==",
+    "passwordHash": "Ow3dZU2wJahMsKBtQS98L+gVytCd9Hk8PAfBcyWJrbQ=",
+    "passwordIterations": 600000
+  },
+  {
+    "id": "user-2",
+    "username": "luis",
+    "name": "Luis Torres",
+    "passwordSalt": "28Srr60dGq9sITar5n4gQg==",
+    "passwordHash": "iGy5Qm4JoP4H+xEV7Pd2eiq//xZw0+qCx5xu4evA6uY=",
+    "passwordIterations": 600000
+  }
+]
