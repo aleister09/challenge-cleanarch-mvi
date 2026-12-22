@@ -1,0 +1,33 @@
+[versions]
+# SDK
+# Compose 1.13 requires compiling against API 37.1.
+compileSdk = "37"
+compileSdkMinor = "1"
+minSdk = "26"
+targetSdk = "37"
+
+# Build
+agp = "9.5.3"
+# AGP 9 ships built-in Kotlin. The Compose plugin declared with this version sets the Kotlin version for the whole build.
+kotlin = "2.5.0"
+
+# Code quality
+ktlint = "1.8.0"
+ktlintGradle = "15.0.1"
+
+# AndroidX
+activity = "1.13.1"
+composeBom = "2026.12.00"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
