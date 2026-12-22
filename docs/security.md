@@ -18,6 +18,8 @@ Cada regla necesita al menos una prueba automática.
 
 `:core:data` define `BankApi`, con login, cierre de sesión y consulta de transacciones. `FakeBankApi` la implementa con los JSON locales: valida credenciales, emite un token con caducidad y rechaza los tokens inválidos.
 
+Los usuarios y sus archivos están en [demo-data.md](demo-data.md).
+
 Para usar un servidor real se reemplaza `FakeBankApi`. El dominio y las pantallas no cambian.
 
 ## Riesgos y medidas
