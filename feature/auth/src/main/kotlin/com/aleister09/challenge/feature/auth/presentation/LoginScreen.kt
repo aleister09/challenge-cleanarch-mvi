@@ -67,7 +67,7 @@ fun LoginScreen(onLoggedIn: () -> Unit, modifier: Modifier = Modifier, viewModel
 }
 
 @Composable
-private fun LoginContent(
+internal fun LoginContent(
     state: LoginState,
     onIntent: (LoginIntent) -> Unit,
     modifier: Modifier = Modifier,

@@ -11,6 +11,16 @@ android {
         applicationId = "com.aleister09.challenge"
         versionCode = 1
         versionName = "1.0.0"
+        testInstrumentationRunner = "com.aleister09.challenge.HiltTestRunner"
+    }
+
+    buildTypes {
+        release {
+            // Shrinks and obfuscates the code with R8, and removes unused resources.
+            optimization.enable = true
+            // The debug key only makes the APK of this demo installable. A published app needs its own private key.
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 }
 
@@ -35,6 +45,16 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.truth)
     testImplementation(libs.turbine)
+
+    // Declares the empty activity where the tests draw a screen. It has to be in the app, not in the test APK.
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    androidTestImplementation(project(":core:testing"))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.hilt.android.testing)
+    androidTestImplementation(libs.truth)
+    kspAndroidTest(libs.hilt.compiler)
 }
 
 // LayersTest reads the code of the features, so a change in it must run the test again.

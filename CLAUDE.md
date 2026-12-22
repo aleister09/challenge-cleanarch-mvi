@@ -13,7 +13,8 @@ Kotlin, Jetpack Compose, Material 3, Navigation 3, Hilt, Clean Architecture and 
 ./gradlew :core:domain:test     # unit tests of the shared domain
 ./gradlew lintDebug             # Android lint
 ./gradlew assembleDebug         # build
-./gradlew :core:data:connectedDebugAndroidTest   # Keystore tests, need an emulator or a device
+./gradlew assembleRelease       # build with R8, signed with the debug key
+./gradlew connectedDebugAndroidTest   # Keystore, screen and end-to-end tests, need an emulator or a device
 ```
 
 Before each commit:
@@ -64,7 +65,7 @@ Shared Gradle configuration lives in `build-logic/`. Versions live in `gradle/li
 - Write code, test names, commits and this file in English. Write `docs/`, the README files and the UI text in Spanish.
 - Commits follow Conventional Commits, for example `feat(auth): add login screen`. Each commit compiles and includes its tests.
 - Pull requests are in Spanish and follow `.github/pull_request_template.md`. Check an item only after you verify it, and merge without squash.
-- Tests use fakes, not mocks. The fakes of a feature live in its `src/test`; shared ones live in `:core:testing`. Tests that need the real data layer use `PhoneDataLayer`, from the test fixtures of `:core:data`.
+- Tests use fakes, not mocks. The fakes of a feature live in its `src/test`; shared ones live in `:core:testing`. Instrumented tests are in `src/androidTest` and draw each screen with a given state; `MultiUserTest` in `:app` runs the whole app with its real Hilt graph. Tests that need the real data layer use `PhoneDataLayer`, from the test fixtures of `:core:data`.
 - Do not mention real companies or brands in code, documents, test data, commits or pull requests.
 - Kotlin stays on 2.4 until Hilt can read 2.5 metadata.
 
