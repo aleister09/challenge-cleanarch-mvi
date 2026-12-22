@@ -48,6 +48,11 @@ class DemoDataTest {
     }
 
     @Test
+    fun `uses the same iterations for every user, so that every login takes the same time`() {
+        assertThat(users.map { it.passwordIterations }.toSet()).hasSize(1)
+    }
+
+    @Test
     fun `has 500 transactions per user`() {
         transactionsByUser.forEach { (userId, transactions) ->
             assertWithMessage(userId).that(transactions).hasSize(500)
