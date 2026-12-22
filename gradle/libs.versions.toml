@@ -9,7 +9,12 @@ targetSdk = "37"
 # Build
 agp = "9.5.3"
 # AGP 9 ships built-in Kotlin. The Compose plugin declared with this version sets the Kotlin version for the whole build.
-kotlin = "2.5.0"
+# Hilt 2.61 reads Kotlin metadata up to 2.4, so 2.5 has to wait for a newer Hilt.
+kotlin = "2.4.21"
+
+# Dependency injection
+hilt = "2.61"
+ksp = "2.3.16"
 
 # Code quality
 ktlint = "1.8.0"
@@ -26,6 +31,8 @@ androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 
 # Used by build-logic
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
@@ -35,8 +42,10 @@ ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle:ktlint-gradle", versio
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 
 # Convention plugins from build-logic
@@ -44,5 +53,6 @@ challenge-android-application = { id = "challenge.android.application" }
 challenge-android-compose = { id = "challenge.android.compose" }
 challenge-android-feature = { id = "challenge.android.feature" }
 challenge-android-library = { id = "challenge.android.library" }
+challenge-hilt = { id = "challenge.hilt" }
 challenge-jvm-library = { id = "challenge.jvm.library" }
 challenge-ktlint = { id = "challenge.ktlint" }

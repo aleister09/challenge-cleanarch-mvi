@@ -33,6 +33,10 @@ gradlePlugin {
             id = "challenge.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
+        register("hilt") {
+            id = "challenge.hilt"
+            implementationClass = "HiltConventionPlugin"
+        }
         register("jvmLibrary") {
             id = "challenge.jvm.library"
             implementationClass = "JvmLibraryConventionPlugin"

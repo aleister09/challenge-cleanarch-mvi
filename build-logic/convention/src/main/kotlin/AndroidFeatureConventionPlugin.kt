@@ -8,6 +8,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("challenge.android.library")
         pluginManager.apply("challenge.android.compose")
+        pluginManager.apply("challenge.hilt")
 
         dependencies {
             add("implementation", project(":core:designsystem"))

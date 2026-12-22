@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.challenge.android.library)
+    alias(libs.plugins.challenge.hilt)
 }
 
 android {
