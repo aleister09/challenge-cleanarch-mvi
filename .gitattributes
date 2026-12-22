@@ -1,0 +1,2 @@
+# Third-party files: leave them out of GitHub language statistics.
+.claude/skills/** linguist-vendored
