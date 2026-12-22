@@ -72,4 +72,6 @@ flowchart TD
 
 `TransactionsReducerTest` y `TransactionsViewModelTest` cubren los estados, el reintento, la salida y las cargas que llegan tarde. `TransactionFormatterTest` cubre montos, signos, zona horaria y formato de hora.
 
+`TransactionsScreenTest` dibuja la pantalla en un emulador o teléfono. Comprueba qué se ve en cada estado, se desplaza hasta la última de 500 transacciones y revisa lo que dicen los lectores de pantalla.
+
 `UserIsolationTest` une todas las piezas reales para demostrar el [aislamiento entre usuarios](security.md#aislamiento-entre-usuarios).

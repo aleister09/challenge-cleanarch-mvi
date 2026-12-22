@@ -11,6 +11,7 @@ internal fun Project.configureAndroid(extension: CommonExtension) {
             }
         }
         defaultConfig.minSdk = libs.version("minSdk").toInt()
+        defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         compileOptions.sourceCompatibility = JAVA_VERSION
         compileOptions.targetCompatibility = JAVA_VERSION
     }

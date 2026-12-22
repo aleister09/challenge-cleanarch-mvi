@@ -24,6 +24,12 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             add("testImplementation", libs.findLibrary("kotlinx-coroutines-test").get())
             add("testImplementation", libs.findLibrary("truth").get())
             add("testImplementation", libs.findLibrary("turbine").get())
+
+            add("androidTestImplementation", libs.findLibrary("androidx-compose-ui-test-junit4").get())
+            add("androidTestImplementation", libs.findLibrary("androidx-compose-ui-test-manifest").get())
+            add("androidTestImplementation", libs.findLibrary("androidx-test-ext-junit").get())
+            add("androidTestImplementation", libs.findLibrary("androidx-test-runner").get())
+            add("androidTestImplementation", libs.findLibrary("truth").get())
         }
     }
 }

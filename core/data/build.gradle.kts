@@ -7,8 +7,6 @@ plugins {
 android {
     namespace = "com.aleister09.challenge.core.data"
 
-    defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
     // The features test against the real data layer.
     testFixtures.enable = true
 }
