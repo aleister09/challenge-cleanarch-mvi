@@ -5,6 +5,7 @@ import com.aleister09.challenge.core.domain.Outcome
 import com.aleister09.challenge.core.domain.model.Session
 import com.aleister09.challenge.core.domain.model.User
 import com.aleister09.challenge.core.domain.model.UserId
+import com.aleister09.challenge.core.domain.usecase.LogoutUseCase
 import com.aleister09.challenge.core.domain.usecase.ObserveSessionUseCase
 import com.aleister09.challenge.core.testing.FakeSessionRepository
 import com.aleister09.challenge.core.testing.MainDispatcherRule
@@ -112,6 +113,32 @@ class TransactionsViewModelTest {
     }
 
     @Test
+    fun `logout closes the session and removes the transactions`() {
+        signIn(ANA)
+        transactionsRepository.result = Outcome.Success(TRANSACTIONS)
+        val viewModel = openScreen()
+
+        viewModel.onIntent(TransactionsIntent.Logout)
+
+        assertThat(sessionRepository.session.value).isNull()
+        assertThat(viewModel.state.value).isEqualTo(TransactionsState())
+    }
+
+    @Test
+    fun `a list that arrives after logout is not shown`() {
+        signIn(ANA)
+        val bankAnswers = CompletableDeferred<Unit>()
+        transactionsRepository.whileLoading = { bankAnswers.await() }
+        transactionsRepository.result = Outcome.Success(TRANSACTIONS)
+        val viewModel = openScreen()
+
+        viewModel.onIntent(TransactionsIntent.Logout)
+        bankAnswers.complete(Unit)
+
+        assertThat(viewModel.state.value).isEqualTo(TransactionsState())
+    }
+
+    @Test
     fun `the text of the state does not show the transactions`() {
         signIn(ANA)
         transactionsRepository.result = Outcome.Success(TRANSACTIONS)
@@ -125,6 +152,7 @@ class TransactionsViewModelTest {
     private fun openScreen() = TransactionsViewModel(
         ObserveSessionUseCase(sessionRepository, clock),
         GetTransactionsUseCase(transactionsRepository, sessionRepository, clock),
+        LogoutUseCase(sessionRepository),
     )
 
     private fun signIn(user: User) {

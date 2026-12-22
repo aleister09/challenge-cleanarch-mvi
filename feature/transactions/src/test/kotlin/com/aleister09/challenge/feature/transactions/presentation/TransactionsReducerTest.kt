@@ -47,4 +47,9 @@ class TransactionsReducerTest {
         assertThat(reduceTransactions(loaded, TransactionsResult.Failed(TransactionsError.NoSession)))
             .isEqualTo(loading)
     }
+
+    @Test
+    fun `logout leaves nothing of the user`() {
+        assertThat(reduceTransactions(loaded, TransactionsResult.LoggedOut)).isEqualTo(TransactionsState())
+    }
 }

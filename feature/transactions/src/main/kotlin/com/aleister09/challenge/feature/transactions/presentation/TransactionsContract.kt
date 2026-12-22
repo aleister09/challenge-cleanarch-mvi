@@ -6,6 +6,8 @@ import com.aleister09.challenge.feature.transactions.domain.model.Transaction
 sealed interface TransactionsIntent {
     /** The user asks for the list again after an error. */
     data object Retry : TransactionsIntent
+
+    data object Logout : TransactionsIntent
 }
 
 data class TransactionsState(

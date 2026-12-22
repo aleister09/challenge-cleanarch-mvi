@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="transactions_title">Hola, %1$s</string>
+    <string name="transactions_logout">Salir</string>
     <string name="transactions_empty_title">Aún no tienes transacciones</string>
     <string name="transactions_empty_message">Cuando tengas movimientos, los verás aquí.</string>
     <string name="transactions_unavailable_title">No pudimos cargar tus transacciones</string>

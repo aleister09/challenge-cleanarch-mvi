@@ -12,14 +12,22 @@ internal sealed interface TransactionsResult {
     data class Succeeded(val transactions: List<Transaction>) : TransactionsResult
 
     data class Failed(val error: TransactionsError) : TransactionsResult
+
+    data object LoggedOut : TransactionsResult
 }
 
 internal fun reduceTransactions(state: TransactionsState, result: TransactionsResult): TransactionsState =
     when (result) {
         is TransactionsResult.UserFound -> state.copy(userName = result.name)
+
         TransactionsResult.Started -> state.copy(content = TransactionsContent.Loading)
+
         is TransactionsResult.Succeeded -> state.copy(content = result.transactions.toContent())
+
         is TransactionsResult.Failed -> state.copy(content = result.error.toContent())
+
+        // Nothing of the user stays, not even while the screen moves to login.
+        TransactionsResult.LoggedOut -> TransactionsState()
     }
 
 private fun List<Transaction>.toContent(): TransactionsContent =

@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -94,6 +95,11 @@ private fun TransactionsContent(
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1,
                         )
+                    }
+                },
+                actions = {
+                    TextButton(onClick = { onIntent(TransactionsIntent.Logout) }) {
+                        Text(text = stringResource(R.string.transactions_logout))
                     }
                 },
             )
